@@ -1,0 +1,2332 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+  <title>
+   Personality test: fuck you edition
+  </title>
+  <meta content="A 49-statement personality quiz titled &ldquo;Personality test: fuck you edition&rdquo;, with a hand-lettered red title in a marker-style font. It scores each character twice, as a share and as an independent 0 to 100 percent with a radar chart, and can make a shareable result image. Available in English and Polish, plus live translation into many other languages, a built-in dictionary of tricky words, a choice between circle answers and a game-style dialogue box with optional sound blips, and a snarky narrator. Rate each statement from disagree to agree and get a percentage match with Andy, Andrew, Ashley, Leyley, Renee, Douglas or Julia. Dark, moody card design with a progress bar, color-coded characters and a ranked result screen." name="claude:search"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&amp;family=Patrick+Hand&amp;family=Neucha&amp;display=swap" rel="stylesheet"/>
+  <style>
+   :root {
+    --bg: #0e0809;
+    --bg2: #2a0e12;
+    --fg: #d3d0c0;
+    --mut: #9a9486;
+    --card: #170e10;
+    --bd: #3b1c20;
+    --tr: #2f1a1d;
+    --ac: #b4181e;
+    --act: #e0454d;
+    --sh: 0 10px 30px rgba(0, 0, 0, .6);
+    color-scheme: dark;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px)
+}
+
+html {
+    height: 100%;
+    scroll-padding-top: env(safe-area-inset-top, 0px)
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    min-height: 100%;
+    background: radial-gradient(900px 500px at 50% -10%, var(--bg2), var(--bg));
+    background-color: var(--bg);
+    color: var(--fg);
+    font: 19px/1.5 "Gochi Hand", "Patrick Hand", "Neucha", "Comic Sans MS", "Segoe Print", cursive
+}
+
+main {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 28px 18px 48px
+}
+
+h1,
+.serif {
+    font-family: "Gochi Hand", "Patrick Hand", "Neucha", "Comic Sans MS", "Segoe Print", cursive;
+    letter-spacing: -.01em
+}
+
+.eyebrow {
+    font-size: .75rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--act);
+    font-weight: 700
+}
+
+h1 {
+    font-size: clamp(2rem, 7vw, 2.8rem);
+    line-height: 1.1;
+    margin: 8px 0 12px
+}
+
+.lead {
+    color: var(--mut);
+    margin: 0 0 20px
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--bd);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--sh);
+    animation: rise .35s ease both
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(10px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        animation: none !important;
+        transition: none !important
+    }
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 24px
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border: 1px solid var(--bd);
+    border-radius: 99px;
+    font-size: .85rem;
+    background: var(--bg)
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--c)
+}
+
+.btn {
+    font: inherit;
+    font-weight: 600;
+    border: 0;
+    border-radius: 12px;
+    padding: 14px 20px;
+    cursor: pointer;
+    background: var(--ac);
+    color: #fff;
+    width: 100%;
+    transition: transform .15s, filter .15s
+}
+
+.btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px)
+}
+
+.btn.ghost {
+    background: transparent;
+    color: var(--fg);
+    border: 1px solid var(--bd);
+    margin-top: 10px
+}
+
+.btn:focus-visible,
+.pt:focus-visible,
+.back:focus-visible {
+    outline: 3px solid var(--ac);
+    outline-offset: 3px
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: .85rem;
+    color: var(--mut)
+}
+
+.back {
+    font: inherit;
+    background: none;
+    border: 0;
+    color: var(--mut);
+    cursor: pointer;
+    padding: 4px 0
+}
+
+.back:disabled {
+    opacity: .35;
+    cursor: default
+}
+
+.bar {
+    height: 6px;
+    background: var(--tr);
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 10px 0 0
+}
+
+.bar>i {
+    display: block;
+    height: 100%;
+    background: var(--c, var(--ac));
+    border-radius: 99px;
+    transition: width .4s cubic-bezier(.2, .8, .2, 1)
+}
+
+.q {
+    font-family: "Gochi Hand", "Patrick Hand", "Neucha", "Comic Sans MS", "Segoe Print", cursive;
+    font-size: clamp(1.3rem, 4.6vw, 1.65rem);
+    line-height: 1.3;
+    margin: 34px 0;
+    min-height: 5.2em;
+    display: flex;
+    align-items: center
+}
+
+.scale {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px
+}
+
+.pt {
+    border-radius: 50%;
+    border: 2px solid var(--bd);
+    background: var(--bg);
+    cursor: pointer;
+    padding: 0;
+    transition: transform .15s, border-color .15s, background .15s
+}
+
+.pt:hover {
+    transform: scale(1.1);
+    border-color: var(--ac)
+}
+
+.pt.on {
+    background: var(--ac);
+    border-color: var(--ac)
+}
+
+.pt[data-k="0"],
+.pt[data-k="4"] {
+    width: 56px;
+    height: 56px
+}
+
+.pt[data-k="1"],
+.pt[data-k="3"] {
+    width: 46px;
+    height: 46px
+}
+
+.pt[data-k="2"] {
+    width: 38px;
+    height: 38px
+}
+
+.ends {
+    display: flex;
+    justify-content: space-between;
+    font-size: .8rem;
+    color: var(--mut);
+    margin-top: 12px
+}
+
+.hint {
+    text-align: center;
+    font-size: .75rem;
+    color: var(--mut);
+    margin-top: 22px
+}
+
+.hero {
+    text-align: center;
+    padding: 8px 0 4px
+}
+
+.avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    display: grid;
+    place-items: center;
+    font: 700 2.4rem "Gochi Hand", "Patrick Hand", "Neucha", "Comic Sans MS", "Segoe Print", cursive;
+    color: #fff;
+    background: var(--c);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 22%, transparent)
+}
+
+.big {
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0
+}
+
+.pct {
+    font-size: 1.1rem;
+    color: var(--c);
+    font-weight: 700;
+    margin: 2px 0 10px
+}
+
+.desc {
+    color: var(--mut);
+    margin: 0 auto;
+    max-width: 44ch
+}
+
+.sub {
+    font-size: .75rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--mut);
+    margin: 28px 0 4px;
+    font-weight: 700
+}
+
+.row {
+    margin-top: 14px
+}
+
+.row b {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    margin-bottom: 5px
+}
+
+.row .bar {
+    height: 10px;
+    margin: 0
+}
+
+.row.first b {
+    color: var(--c)
+}
+
+.ov {
+    margin-top: 26px;
+    border-top: 1px solid var(--bd);
+    padding-top: 2px
+}
+
+.ov h3 {
+    font-size: .75rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--mut);
+    margin: 24px 0 8px;
+    font-weight: 700
+}
+
+.ov p {
+    margin: 0 0 6px
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px
+}
+
+.tag {
+    padding: 5px 12px;
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--c) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c) 38%, transparent);
+    font-size: .85rem
+}
+
+.ov ul {
+    margin: 0;
+    padding-left: 1.1em
+}
+
+.ov li {
+    margin: 5px 0
+}
+
+.cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px
+}
+
+@media(max-width:520px) {
+    .cols {
+        grid-template-columns: 1fr
+    }
+}
+
+.note {
+    font-size: .8rem;
+    color: var(--mut);
+    font-style: italic
+}
+
+.blend {
+    margin-top: 24px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--bg);
+    border: 1px solid var(--bd);
+    font-size: .95rem
+}
+
+.pc {
+    border: 1px solid var(--bd);
+    border-radius: 14px;
+    margin-top: 10px;
+    background: var(--bg);
+    overflow: hidden
+}
+
+.pc summary {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    cursor: pointer;
+    list-style: none
+}
+
+.pc summary::-webkit-details-marker {
+    display: none
+}
+
+.pc summary:after {
+    content: "+";
+    margin-left: auto;
+    color: var(--mut);
+    font-size: 1.3rem;
+    line-height: 1.2
+}
+
+.pc[open] summary:after {
+    content: "–"
+}
+
+.pc summary .dot {
+    margin-top: 7px;
+    flex: none;
+    width: 12px;
+    height: 12px
+}
+
+.pc summary b {
+    display: block
+}
+
+.pc summary small {
+    display: block;
+    color: var(--mut);
+    font-size: .85rem;
+    line-height: 1.4;
+    margin-top: 2px
+}
+
+.pc[open] {
+    border-color: var(--c)
+}
+
+.pc .ov {
+    margin: 0 16px 16px
+}
+
+.stack {
+    display: flex;
+    height: 10px;
+    border-radius: 99px;
+    overflow: hidden;
+    background: var(--tr);
+    margin-top: 8px
+}
+
+.stack i {
+    display: block;
+    height: 100%
+}
+
+.entry {
+    padding: 14px 0;
+    border-top: 1px solid var(--bd)
+}
+
+.entry .h {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: .9rem;
+    flex-wrap: wrap
+}
+
+.entry .h span:first-child {
+    color: var(--mut)
+}
+
+.x {
+    font: inherit;
+    font-size: .8rem;
+    background: none;
+    border: 1px solid var(--bd);
+    border-radius: 8px;
+    color: var(--mut);
+    padding: 3px 10px;
+    cursor: pointer
+}
+
+.x:hover {
+    border-color: var(--ac);
+    color: var(--fg)
+}
+
+.mega {
+    font-family: "Gochi Hand", "Patrick Hand", "Neucha", "Comic Sans MS", "Segoe Print", cursive;
+    font-weight: 800;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: .88;
+    letter-spacing: .01em;
+    font-size: clamp(3.4rem, 17vw, 6.6rem);
+    margin: 6px 0 10px;
+    color: var(--fg);
+    text-shadow: 0 3px 0 #000, 0 0 28px rgba(179, 18, 31, .45);
+    transform: rotate(-2deg);
+    animation: flick 5s infinite steps(1)
+}
+
+.mega span {
+    display: block
+}
+
+.mega .hot {
+    color: var(--ac);
+    font-size: 1.18em;
+    font-weight: 800;
+    text-shadow: 0 3px 0 #000, 0 0 34px rgba(207, 42, 54, .6);
+    animation: shake .2s infinite alternate
+}
+
+@keyframes shake {
+    from {
+        transform: translate(0, 0) rotate(-.5deg)
+    }
+
+    to {
+        transform: translate(1px, -1px) rotate(.5deg)
+    }
+}
+
+@keyframes flick {
+
+    0%,
+    92%,
+    100% {
+        opacity: 1
+    }
+
+    93% {
+        opacity: .55
+    }
+
+    95% {
+        opacity: 1
+    }
+
+    97% {
+        opacity: .7
+    }
+}
+
+.warn {
+    text-align: center;
+    font-size: .72rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--mut);
+    margin: 0 0 22px
+}
+
+.sm {
+    font-size: 1.5rem
+}
+
+.quip {
+    font-style: italic;
+    color: var(--mut);
+    margin-top: 4px;
+    font-size: .9rem
+}
+
+.foot {
+    text-align: center;
+    color: var(--mut);
+    font-size: .75rem;
+    margin-top: 26px
+}
+
+.title {
+    display: block;
+    width: min(100%, 560px);
+    height: auto;
+    margin: 6px auto 8px;
+    filter: drop-shadow(0 0 18px rgba(180, 24, 30, .5));
+    animation: flick 5s infinite steps(1)
+}
+
+body,
+body * {
+    font-weight: 400 !important
+}
+
+h1,
+.big,
+.sub,
+.eyebrow,
+.btn,
+.ov h3 {
+    text-transform: uppercase;
+    letter-spacing: .05em
+}
+
+.q {
+    line-height: 1.25
+}
+
+.tag,
+.chip,
+.x,
+.note,
+.foot,
+.warn {
+    letter-spacing: .02em
+}
+
+.langbar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    color: var(--mut);
+    font-size: .9rem
+}
+
+.langbar select {
+    font: inherit;
+    background: var(--card);
+    color: var(--fg);
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    padding: 6px 10px
+}
+
+.dictbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 8px 14px;
+    border: 1px solid var(--bd);
+    border-radius: 99px;
+    background: var(--bg);
+    color: var(--fg);
+    cursor: pointer;
+    font: inherit;
+    font-size: .95rem
+}
+
+.dictbtn:hover,
+.dictbtn[aria-expanded="true"] {
+    border-color: var(--ac)
+}
+
+.dictbtn:focus-visible,
+.dictbox input:focus-visible {
+    outline: 3px solid var(--ac);
+    outline-offset: 3px
+}
+
+.dictbox {
+    margin-top: 12px;
+    border: 1px solid var(--bd);
+    border-radius: 14px;
+    background: var(--bg);
+    padding: 12px;
+    max-height: 46vh;
+    overflow: auto
+}
+
+.dictbox input {
+    width: 100%;
+    font: inherit;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--bd);
+    background: var(--card);
+    color: var(--fg);
+    margin-bottom: 8px
+}
+
+.de {
+    padding: 9px 0;
+    border-top: 1px solid var(--bd)
+}
+
+.de[hidden] {
+    display: none
+}
+
+.de b {
+    color: var(--act)
+}
+
+.de div {
+    font-size: .95rem
+}
+
+.langbar label {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    cursor: pointer
+}
+
+.langbar input[type=checkbox] {
+    accent-color: var(--ac);
+    width: 18px;
+    height: 18px
+}
+
+.rpg {
+    position: relative;
+    margin-top: 24px;
+    padding: 16px 18px 26px;
+    min-height: 7.5em;
+    border: 3px solid #d3d0c0;
+    border-radius: 6px;
+    background: rgba(8, 4, 6, .9);
+    box-shadow: 0 0 0 3px #000;
+    cursor: pointer
+}
+
+.menu-pop {
+    position: fixed;
+    z-index: 20;
+    width: min(340px, calc(100vw - 24px));
+    max-height: calc(100vh - 24px);
+    overflow: auto;
+    padding: 10px;
+    background: var(--card);
+    border: 1px solid var(--bd);
+    border-radius: 14px;
+    box-shadow: var(--sh)
+}
+
+.menu-pop .rpg {
+    min-height: 0;
+    margin: 8px 0 10px;
+    padding: 16px 14px 24px;
+    cursor: default
+}
+
+.menu-pop .x {
+    display: block;
+    margin-left: auto
+}
+
+.rpgtxt {
+    font-size: 1.3rem;
+    line-height: 1.35;
+    color: #d3d0c0;
+    white-space: pre-wrap
+}
+
+.rpg .arrow {
+    position: absolute;
+    right: 14px;
+    bottom: 6px;
+    color: #d3d0c0;
+    animation: blink 1s steps(1) infinite
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0
+    }
+}
+
+.nm {
+    position: absolute;
+    top: -15px;
+    left: 12px;
+    background: #000;
+    border: 3px solid #d3d0c0;
+    border-radius: 4px;
+    padding: 0 10px;
+    font-size: .9rem;
+    color: var(--act)
+}
+
+.rpgch {
+    margin-top: 12px;
+    border: 3px solid #d3d0c0;
+    border-radius: 6px;
+    background: rgba(8, 4, 6, .9);
+    box-shadow: 0 0 0 3px #000;
+    padding: 6px
+}
+
+.opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    font-size: 1.1rem;
+    color: #d3d0c0;
+    background: none;
+    border: 0;
+    padding: 9px 14px 9px 32px;
+    cursor: pointer;
+    position: relative;
+    border-radius: 4px
+}
+
+.opt:hover,
+.opt:focus-visible,
+.opt.on {
+    background: rgba(207, 42, 54, .28)
+}
+
+.opt:hover:before,
+.opt:focus-visible:before,
+.opt.on:before {
+    content: "▶";
+    position: absolute;
+    left: 10px;
+    color: var(--act)
+}
+
+.opt:focus-visible {
+    outline: 2px solid var(--ac)
+}
+  </style>
+ </head>
+ <body>
+  <main>
+   <div class="langbar">
+    <span>
+     Language
+    </span>
+    <select aria-label="Language" id="lang">
+    </select>
+    <span class="note" id="ls">
+    </span>
+   </div>
+   <div class="langbar">
+    <span>
+     Style
+    </span>
+    <select aria-label="Style" id="sty">
+     <option value="classic">
+      Classic
+     </option>
+     <option value="dlg">
+      Dialogue box
+     </option>
+    </select>
+    <label>
+     <input id="snd" type="checkbox"/>
+     <span>
+      Blips
+     </span>
+    </label>
+    <label>
+     <input id="nar" type="checkbox"/>
+     <span>
+      Narrator
+     </span>
+    </label>
+   </div>
+   <div id="app">
+   </div>
+   <p class="foot">
+    Fan-made and unofficial &middot; not affiliated with the game&rsquo;s creators &middot; whatever you get, don&rsquo;t take it personally.
+   </p>
+  </main>
+  <script>
+   const TITLE = "data:image/png;base64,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";
+const N = ["Andy", "Andrew", "Ashley", "Leyley", "Renee", "Douglas", "Julia"];
+const D = [
+  "The accommodating child-self. Agreeable, caring and short on boundaries, you give in to keep the peace and end up carrying other people’s mess.",
+  "The deadpan cynic. Sarcastic and calculating, you don’t really like most people, come across nicer than you are, and bottle up resentment until it bursts.",
+  "The blunt one. Instinctive, crude and surprisingly clever, you admit you’re not a good person, laugh when things fall apart, and fear being left behind.",
+  "The upbeat charmer. Energetic, teasing and affectionate, you sweet-talk to get your way, get jealous and clingy, and treat even disasters like a game.",
+  "The cool pragmatist. Sociable in public and cynical in private, you spot lies fast, hand off burdens, and care a lot about self-preservation and appearances.",
+  "The passive follower. Easygoing to a fault and conflict-averse, you’re inattentive, indecisive, and happy to let your partner lead.",
+  "The gentle soul. Meek, shy and deeply empathetic, you stutter when nervous, apologize constantly, and keep your hurt quiet."
+];
+const S = [
+  ["I say yes to people even when I don’t really want to.", 0],
+  ["I’m the one who ends up cleaning up other people’s messes.", 0],
+  ["I put on a friendly, easygoing face for most people.", 0],
+  ["I give in to a demanding person just to keep things calm.", 0],
+  ["I find it easy to say no when someone asks too much of me.", 0, 1],
+  ["I’m comfortable letting people down when I have to.", 0, 1],
+  ["I find it hard to set boundaries with people I love.", 0],
+  ["My default humor is dry and sarcastic.", 1],
+  ["I don’t actually like most people.", 1],
+  ["I come across as nicer than I really am.", 1],
+  ["I bottle up frustration until it all comes out at once.", 1],
+  ["I’m careful and calculating before committing to a risky plan.", 1],
+  ["When things go wrong, I look for a fix before I look for someone to blame.", 1, 1],
+  ["I’m open and warm with pretty much everyone I meet.", 1, 1],
+  ["I act on instinct and gut feeling more than logic.", 2],
+  ["I openly admit I’m not a good person and don’t bother justifying it.", 2],
+  ["I laugh when things fall apart, because what else can you do?", 2],
+  ["Deep down I’m afraid the person closest to me will leave.", 2],
+  ["I’m clever at solving problems, but I’d rather coast than put in effort.", 2],
+  ["I think carefully before I say anything.", 2, 1],
+  ["I feel real guilt when I hurt someone.", 2, 1],
+  ["I’m upbeat and energetic, even in terrible situations.", 3],
+  ["I use charm and teasing to get what I want.", 3],
+  ["I give my favorite person silly pet names and lots of affection.", 3],
+  ["I get jealous and possessive when someone gets close to the person I love.", 3],
+  ["I don’t mind when the person I love spends time with other people.", 3, 1],
+  ["I’m more reserved than energetic, even around people I like.", 3, 1],
+  ["I tend to treat even serious situations like a game.", 3],
+  ["I’m very sociable in public and much more guarded in private.", 4],
+  ["I quickly notice when someone is lying or has a hidden motive.", 4],
+  ["I worry about how my family looks to other people.", 4],
+  ["I take on responsibilities myself instead of passing them along.", 4, 1],
+  ["I’m so pragmatic that people might call me cynical.", 4],
+  ["I can stay calm and composed while hiding what I really think.", 4],
+  ["I don’t care much what other people think of my family.", 4, 1],
+  ["I usually go along with whatever my partner decides.", 5],
+  ["I avoid confronting problems in my family.", 5],
+  ["I tend to be oblivious to what the people close to me are feeling.", 5],
+  ["I get indecisive when someone stronger-willed pushes back.", 5],
+  ["I back down quickly when someone raises their voice at me.", 5],
+  ["I make up my own mind instead of following my partner’s lead.", 5, 1],
+  ["When there’s a problem at home, I step in and confront it right away.", 5, 1],
+  ["I get nervous and stumble over my words when I’m anxious.", 6],
+  ["I apologize a lot, even when it isn’t my fault.", 6],
+  ["I’m easily moved by other people’s pain.", 6],
+  ["I struggle to call out bad behavior directly.", 6],
+  ["I blame myself when someone I care about is hurting or gone.", 6],
+  ["When something bothers me, I say so straight away.", 6, 1],
+  ["I speak up right away when someone treats me badly.", 6, 1]
+];
+const C = ["#4fae82", "#2f8f63", "#e7679f", "#ff4f8b", "#c4363f", "#6f86c4", "#a98be0"];
+const OV = [
+  ["Andy is the agreeable, dutiful side: the kid who learned early that keeping everyone calm was his job. He is warm, loyal and easy to lean on, but he tends to give far more than he gets, and he rarely says no.", ["Agreeable", "Loyal", "Dutiful", "Approval-seeking", "Conflict-averse"],
+    ["Dependable when people need him", "Caring and attentive to what others want", "Adaptable and easy to be around"],
+    ["Struggles to set or hold boundaries", "Lets other people define his role", "Quiet resentment builds up over time"], "You make a great friend or sibling, but you may end up as the one who handles everyone else’s problems. People get used to your yes, and they may not notice when you’re worn out.", "You comply. You look for approval, smooth things over and go along with the stronger personality in the room, even when you disagree inside.", "As a child, Andy was pushed into caring for Leyley and giving in to most of her demands, because he was the one who faced the consequences of her actions. That shaped his sense of responsibility for her and the co-dependent bond between them. Grown-up Andrew looks back on this version of himself with resentment."
+  ],
+  ["Andrew is the deadpan cynic. He answers things with dry, exasperated humor, keeps most people at a distance, and looks more ordinary and compassionate than he feels. Underneath, a lot of repressed frustration is waiting for a way out.", ["Sarcastic", "Guarded", "Calculating", "Repressed", "Independent"],
+    ["Sharp, dry sense of humor", "Careful planner who thinks before committing", "Capable and self-reliant"],
+    ["Bottles things up until they explode", "Blames others more than he offers solutions", "Dislikes most people and keeps them out"], "You hold back your real self in public and relax only with the one or two people you trust, where the swearing and edgy jokes come out. The game shows him failing to protect Julia when she was being harassed, which is a pattern of treating others’ problems as not his own until it suits him.", "You go quiet, then snap. You stay composed as long as you can, then your frustration breaks through as outbursts, usually aimed at whoever is closest.", "Andrew was a docile, model child until his sister’s birth shifted the household and his parents leaned on him to raise her. He is careful where Ashley is impulsive, but he also feels little remorse for what the two of them do, even though he presents himself as the compassionate one."
+  ],
+  ["Ashley is blunt, instinctive and a lot sharper than she lets on. She says what she thinks, admits she isn’t a good person, and copes with chaos by laughing at it. Beneath that is a deep fear of being left alone.", ["Blunt", "Impulsive", "Resourceful", "Self-aware", "Fear of abandonment"],
+    ["Decisive and quick to act", "Good at problem-solving when she bothers", "Honest about herself, with no pretending"],
+    ["Low empathy for others", "Acts on gut feeling instead of thinking ahead", "Derails plans just to show who’s in charge"], "You’re loud, crude and honest, and you’re often hard for others to relate to. You attach intensely to the one person who tolerates you, and you tend to test how far you can push them.", "You laugh. Humor is how you cope when things go wrong, and you lean on instinct more than logic when deciding what to do next.", "Ashley grew up heavily neglected, never really held accountable, and aware from a young age that no one liked her. That isolation made her dependent on her brother, and over time she developed a fear that he would leave. She is willing to go to extreme lengths to prevent that."
+  ],
+  ["Leyley is the bright, energetic side of Ashley: playful, teasing and affectionate, with a talent for charm that doubles as a tool. She treats even grim situations like a game, and she holds on tight to the person she loves.", ["Upbeat", "Playful", "Affectionate", "Possessive", "Manipulative"],
+    ["Contagious energy even in bad situations", "Charming and good at winning people over", "Fiercely devoted to her person"],
+    ["Jealous and possessive", "Uses sweetness to manipulate", "Doesn’t take serious things seriously"], "You show love through nicknames, teasing and small gestures, and you turn the sweetness up when you want something. You get jealous when someone else gets close to the person you love, which can hurt people caught in between.", "You turn the charm up and cling harder. In one route she bargains for Andrew to stay by offering to bake him cookies.", "Leyley is the upbeat, energetic persona of the younger sister, a contrast to Andrew’s subdued sarcasm. The game shows how her cheerfulness and her possessiveness come from the same place: the fear of losing him. Her harassment of Julia is one of the clearest examples of that jealousy turning harmful."
+  ],
+  ["Renee is the cool pragmatist. She is sociable and approachable in public, but private and self-centered, with sharp instincts for spotting lies. She looks after herself and her image first, and her family’s second.", ["Pragmatic", "Perceptive", "Self-centered", "Snarky", "Image-conscious"],
+    ["Reads people and situations quickly", "Resilient through hard circumstances", "Deeply devoted to her husband"],
+    ["Hands off responsibilities to others", "Bitter and resentful about her circumstances", "Cares more about how things look than how people feel"], "You’re charming when you need to be and guarded when you don’t. You defend people close to you partly because their reputation reflects on you, and you expect your partner to follow your lead.", "You stay calm and composed, assess what’s in it for you, and protect yourself first.", "Renee became a parent very young and never finished high school, which left her bitter and short on money and patience. She passed Ashley’s care to Andrew once she saw he was capable. She has been deeply in love with Douglas since they were teenagers and holds the authority in their marriage."
+  ],
+  ["Douglas is the passive follower. He is easygoing to a fault, devoted to his wife, and far too willing to let someone else make the decisions. He tends to miss what his children actually need.", ["Passive", "Easygoing", "Devoted", "Indecisive", "Oblivious"],
+    ["Loyal to the person he loves", "Easy to get along with", "Rarely escalates conflict"],
+    ["Avoids confronting family problems", "Doesn’t notice others’ emotional needs", "Caves when pushed by a stronger will"], "You keep the peace by following your partner’s lead and staying out of disputes. People may find you pleasant but unreliable when something difficult needs to be said.", "You back down, defer, or leave it to someone else to deal with. Raised voices make you fold quickly.", "Douglas always followed his wife’s whims. Flashbacks suggest this habit comes from his own father, an aggressive, dominant man who could silence him with a shout. He is a devoted husband, but a largely absent and inattentive father."
+  ],
+  ["Julia is the gentle soul. She is meek, shy and deeply empathetic, stumbling over her words when nervous and apologizing constantly. She keeps her pain private, and she has a quiet strength she rarely shows.", ["Meek", "Empathetic", "Shy", "Self-blaming", "Gentle"],
+    ["Kind and compassionate to a fault", "Intelligent and thoughtful", "Genuinely notices when someone is struggling"],
+    ["Struggles to confront bad behavior", "Blames herself for others’ pain", "Keeps resentment bottled up"], "You’re caring and supportive, and you’ll defend the people you love even when they don’t deserve it. That can make you easy to take for granted by people who sense you won’t push back.", "You freeze, apologize and absorb it. Your hurt goes inward, where it builds in private until something makes it visible.", "Julia was one of the few people to show Andrew real concern and compassion. She was still grieving her childhood friend Nina when they got together. Ashley’s harassment pushed her to a breaking point, and in a letter to Andrew she realized her excitement around him had really been fear."
+  ]
+];
+const A = ["Strongly disagree", "Disagree", "Neutral", "Agree", "Strongly agree"];
+const app = document.getElementById("app");
+let Q, i, ans, view = "intro";
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const UI = ["Personality test", "Which character are you?", "Your time to se if you are fucked up, yay!", "Rate {1} statements from “what the fuck” to “fuck yes!” and see how closely you match each of seven deadly personalities. It takes about five minutes (much more).", "Start the test", "Saved results & average", "Saved results & average ({1})", "Contains: sarcasm, poor life choices, reality, incest, murder and the worst of all... light spoilers", "The seven personalities", "Tap a character to read their full personality overview before you start.", "Saved results", "Nothing saved yet", "Finish the test and tap “Save this result”. Each result is stored with its date, and the average of all your saves is worked out for you blah blah blah blah blahblahbalahabbhhh.", "← Back", "Disagree", "Agree", "Tip: press 1–5 on your keyboard", "Your closest match", "Congratulations. Or condolences.", "{1}% match", "Full breakdown", "Intensity · each out of 100%", "This scale scores every character on its own, so you can be high on several at once. Reverse-worded statements count against a character.", "Save this result", "Share result image", "Copy my result", "Take it again", "Saving…", "Saved ✓", "Couldn’t save — try again", "Copied!", "Couldn’t copy — select and copy manually", "Making your image…", "Press and hold (or right-click) the image to save it.", "Couldn’t make the image in this browser.", "Overview", "Core traits", "Strengths", "Blind spots", "With other people", "Under pressure", "In the game", "Light spoilers for the story so far.", "Your secondary side: {1}", "Your average personality", "{1}% average match", "Based on {1} saved result{2} · most common result: {3} ({4}×)", "Average breakdown", "Average intensity · each out of 100%", "Based on {1} saved result{2} that include intensity scores.", "Your results", "Delete", "Saved privately to your account.", "Saved on this device only.", "Take the test again", "Back", "Clear all saved results", "Tap again to delete all {1} results", "Fan-made and unofficial · not affiliated with the game’s creators · whatever you get, don’t take it personally.", "I GOT", "match", "intensity", "match % · intensity %   —   fan-made, not official", "Language", "Translating…", "Translations unavailable here. Showing English for the rest.", "Translate the rest"];
+const PLUI = ["Test osobowości", "Którą postacią jesteś?", "Czas sprawdzić, jak bardzo jesteś pojebany(-a), jej!", "Oceń {1} twierdzeń od „co do kurwy” do „kurwa, tak!” i zobacz, jak bardzo pasujesz do każdej z siedmiu śmiertelnych osobowości. Zajmuje to około pięciu minut (znacznie więcej).", "Zacznij test", "Zapisane wyniki i średnia", "Zapisane wyniki i średnia ({1})", "Zawiera: sarkazm, kiepskie życiowe wybory, rzeczywistość, kazirodztwo, morderstwo i najgorsze ze wszystkiego... lekkie spoilery", "Siedem osobowości", "Stuknij postać, żeby przed startem przeczytać jej pełny opis osobowości.", "Zapisane wyniki", "Nic jeszcze nie zapisano", "Skończ test i stuknij „Zapisz ten wynik”. Każdy wynik jest zapisywany z datą, a średnia ze wszystkich zapisów liczy się sama bla bla bla bla blablabalahabbhhh.", "← Wstecz", "Nie zgadzam się", "Zgadzam się", "Wskazówka: naciśnij 1–5 na klawiaturze", "Twoje największe dopasowanie", "Gratulacje. Albo wyrazy współczucia.", "{1}% zgodności", "Pełny rozkład", "Intensywność · każda w skali 0–100%", "Ta skala ocenia każdą postać osobno, więc możesz mieć wysoki wynik w kilku naraz. Twierdzenia o odwróconym sensie liczą się przeciwko postaci.", "Zapisz ten wynik", "Udostępnij obrazek z wynikiem", "Kopiuj mój wynik", "Zrób test jeszcze raz", "Zapisuję…", "Zapisano ✓", "Nie udało się zapisać — spróbuj ponownie", "Skopiowano!", "Nie udało się skopiować — zaznacz i skopiuj ręcznie", "Robię obrazek…", "Przytrzymaj obrazek (lub kliknij go prawym przyciskiem), żeby go zapisać.", "Nie udało się zrobić obrazka w tej przeglądarce.", "Opis", "Główne cechy", "Mocne strony", "Słabe punkty", "Wśród ludzi", "Pod presją", "W grze", "Lekkie spoilery z dotychczasowej fabuły.", "Twoja druga strona: {1}", "Twoja średnia osobowość", "{1}% średniej zgodności", "Na podstawie zapisanych wyników: {1} · najczęstszy wynik: {3} ({4}×)", "Średni rozkład", "Średnia intensywność · każda w skali 0–100%", "Na podstawie zapisanych wyników z intensywnością: {1}.", "Twoje wyniki", "Usuń", "Zapisano prywatnie na Twoim koncie.", "Zapisano tylko na tym urządzeniu.", "Zrób test ponownie", "Wstecz", "Wyczyść wszystkie zapisane wyniki", "Stuknij ponownie, żeby usunąć wszystkie wyniki ({1})", "Fanowski i nieoficjalny · bez związku z twórcami gry · cokolwiek ci wyjdzie, nie bierz tego do siebie.", "MÓJ WYNIK:", "zgodność", "intensywność", "zgodność % · intensywność %   —   fanowskie, nieoficjalne", "Język", "Tłumaczę…", "Tłumaczenie niedostępne tutaj. Reszta po angielsku.", "Przetłumacz resztę"];
+const PLS = ["Mówię ludziom „tak”, nawet gdy wcale nie chcę.", "To ja zawsze sprzątam cudze bałagany.", "Przy większości ludzi zakładam przyjazną, wyluzowaną minę.", "Ustępuję wymagającym ludziom tylko po to, żeby był spokój.", "Łatwo mi powiedzieć „nie”, gdy ktoś wymaga ode mnie za dużo.", "Nie mam problemu z tym, żeby kogoś zawieść, gdy muszę.", "Trudno mi stawiać granice ludziom, których kocham.",
+  "Mój domyślny humor jest suchy i sarkastyczny.", "Tak naprawdę nie lubię większości ludzi.", "Sprawiam wrażenie milszej osoby, niż naprawdę jestem.", "Dusię w sobie frustrację, aż wybucha wszystko naraz.", "Zanim zgodzę się na ryzykowny plan, wszystko dokładnie kalkuluję.", "Gdy coś idzie źle, najpierw szukam rozwiązania, a dopiero potem winnego.", "Prawie każdego, kogo spotykam, traktuję otwarcie i ciepło.",
+  "Działam bardziej instynktownie niż logicznie.", "Otwarcie przyznaję, że nie jestem dobrym człowiekiem, i nie próbuję się tłumaczyć.", "Śmieję się, gdy wszystko się wali, bo co innego można zrobić?", "W głębi duszy boję się, że najbliższa mi osoba odejdzie.", "Sprytnie rozwiązuję problemy, ale wolę się nie wysilać.", "Zanim coś powiem, dokładnie to przemyślę.", "Naprawdę czuję wyrzuty sumienia, gdy kogoś zranię.",
+  "Zachowuję energię i dobry humor nawet w okropnych sytuacjach.", "Używam uroku i droczenia się, żeby dostać to, czego chcę.", "Ulubionej osobie daję głupie przezwiska i dużo czułości.", "Wpadam w zazdrość i zaborczość, gdy ktoś zbliża się do osoby, którą kocham.", "Nie przeszkadza mi, gdy osoba, którą kocham, spędza czas z innymi.", "Raczej trzymam się na dystans, niż tryskam energią, nawet przy ludziach, których lubię.", "Nawet poważne sytuacje traktuję jak grę.",
+  "Na zewnątrz łatwo nawiązuję kontakty, a prywatnie trzymam się dużo bardziej na uboczu.", "Szybko zauważam, gdy ktoś kłamie albo ma ukryty cel.", "Martwię się tym, jak moja rodzina wygląda w oczach innych.", "Biorę obowiązki na siebie zamiast przerzucać je na innych.", "Mój pragmatyzm bywa uznawany za cynizm.", "Potrafię zachować spokój i opanowanie, ukrywając to, co naprawdę myślę.", "Niewiele mnie obchodzi, co inni myślą o mojej rodzinie.",
+  "Zwykle zgadzam się na to, co zdecyduje mój partner lub partnerka.", "Unikam konfrontowania problemów w rodzinie.", "Często nie zauważam, co czują bliscy mi ludzie.", "Tracę pewność siebie, gdy ktoś o silniejszej woli się sprzeciwia.", "Szybko się wycofuję, gdy ktoś podnosi na mnie głos.", "Podejmuję własne decyzje zamiast iść za zdaniem partnera.", "Gdy w domu pojawia się problem, od razu się w to angażuję i stawiam mu czoła.",
+  "Gdy się denerwuję, plączę się w słowach.", "Dużo przepraszam, nawet gdy to nie moja wina.", "Łatwo wzrusza mnie cudzy ból.", "Trudno mi wprost zwrócić uwagę na złe zachowanie.", "Obwiniam siebie, gdy ktoś, na kim mi zależy, cierpi albo odszedł.", "Gdy coś mi przeszkadza, od razu o tym mówię.", "Od razu reaguję, gdy ktoś źle mnie traktuje."
+];
+const PLD = ["Ustępliwe dziecko w tobie. Zgodność, troskliwość i brak granic: ustępujesz dla świętego spokoju i w końcu dźwigasz cudze bałagany.", "Beznamiętny cynik. Sarkastyczny i wyrachowany, w gruncie rzeczy nie lubisz większości ludzi, wydajesz się milszą osobą, niż jesteś, i dusisz urazę, aż wybuchnie.", "Ta bezpośrednia. Instynktowna, ordynarna i zaskakująco bystra: przyznajesz, że nie jesteś dobrym człowiekiem, śmiejesz się, gdy wszystko się sypie, i boisz się, że ktoś cię zostawi.", "Energia i urok. Tryskasz energią, droczysz się i okazujesz czułość, przymilasz się, żeby postawić na swoim, wpadasz w zazdrość i lgniesz do ludzi, a nawet katastrofy traktujesz jak zabawę.", "Chłodna pragmatyczka. Towarzyska na zewnątrz, cyniczna w środku: szybko wyłapujesz kłamstwa, zrzucasz ciężary na innych i dbasz o własną skórę i pozory.", "Bierny naśladowca. Łagodny aż do przesady i unikający konfliktów, jesteś nieuważny, niezdecydowany i chętnie pozwalasz prowadzić partnerowi lub partnerce.", "Łagodna dusza. Cicha, nieśmiała i głęboko empatyczna: jąkasz się ze zdenerwowania, ciągle przepraszasz i chowasz ból w sobie."];
+const DICT = [
+  ["Confrontation", "Facing a problem or a person head-on and saying the uncomfortable thing out loud, instead of avoiding it."],
+  ["Someone with a stronger will", "A person who’s more determined and pushy than you, so they usually win when you two disagree."],
+  ["Cynicism", "Assuming people act out of selfishness and that nothing is ever as good as it looks."],
+  ["Pragmatism", "Doing what actually works instead of what sounds nice or is “right” on paper."],
+  ["Sarcasm", "Saying the opposite of what you mean, in a mocking tone, to be funny or to sting."],
+  ["Boundaries", "The limits you set on what others can ask of you or do to you. “No, that’s too much.”"],
+  ["Resentment", "Bitterness you carry around after feeling treated unfairly, even if you never said anything."],
+  ["Bottle up", "Keep your feelings inside instead of saying them, until the pressure builds."],
+  ["Calculating", "Planning every move carefully, usually to get an advantage."],
+  ["Manipulative", "Steering people into doing what you want with tricks instead of honestly asking."],
+  ["Possessive", "Treating someone like they belong to you and getting upset when they spend time with others."],
+  ["Impulsive", "Acting on a sudden urge without thinking about the consequences first."],
+  ["Empathy", "Actually feeling what another person feels, or at least understanding it."],
+  ["Oblivious", "Not noticing what’s going on around you, especially other people’s feelings."],
+  ["Indecisive", "Unable to make up your mind, or changing it as soon as someone pushes back."],
+  ["Passive", "Letting things happen to you and others decide, instead of taking action."],
+  ["Guarded", "Not letting people see what you really think or feel."],
+  ["Reserved", "Quiet and keeping to yourself, not showing much emotion or energy."],
+  ["Composed", "Staying calm and in control even when things are chaotic."],
+  ["Self-reliant", "Handling things yourself without needing help from anyone."],
+  ["People-pleasing", "Saying yes and acting nice mainly so everyone likes you or stays calm."],
+  ["Conflict-averse", "Doing almost anything to avoid arguments."],
+  ["Deadpan", "Saying funny or absurd things with a completely straight face."],
+  ["Repressed", "Pushing your real feelings down so far that you barely show them, even to yourself."],
+  ["Co-dependent", "Relying on someone so much (and them on you) that neither of you functions well alone."],
+  ["Intensity vs. match", "Match % splits 100% between the characters. Intensity scores each character alone, from 0 to 100%."],
+  ["Reverse-worded statement", "A statement written backwards on purpose. Agreeing with it counts against that character."]
+];
+const UI2 = ["Dictionary for dumbasses", "Search a word…", "Nothing found. Try another word."];
+const PLUI2 = ["Słownik dla głąbów", "Szukaj słowa…", "Nic nie znaleziono. Spróbuj innego słowa."];
+const PLDICT = [
+  ["Konfrontacja", "Stawienie czoła problemowi lub osobie wprost i powiedzenie na głos tego niewygodnego zamiast unikania tematu."],
+  ["Ktoś o silniejszej woli", "Osoba bardziej zdeterminowana i naporowa niż ty, więc zwykle wygrywa, gdy się nie zgadzacie."],
+  ["Cynizm", "Zakładanie, że ludzie kierują się egoizmem i że nic nie jest tak dobre, na jakie wygląda."],
+  ["Pragmatyzm", "Robienie tego, co naprawdę działa, a nie tego, co ładnie brzmi albo jest „słuszne” na papierze."],
+  ["Sarkazm", "Mówienie odwrotnie, niż się myśli, kpiącym tonem, żeby być śmiesznym albo dopiec."],
+  ["Granice", "Limity tego, czego inni mogą od ciebie żądać i co mogą ci robić. „Nie, to za dużo.”"],
+  ["Uraza", "Gorycz, którą nosisz w sobie po tym, jak poczułeś się niesprawiedliwie potraktowany, nawet jeśli nic nie powiedziałeś."],
+  ["Dusić w sobie", "Trzymać uczucia w środku zamiast je wyrażać, aż ciśnienie rośnie."],
+  ["Wyrachowany", "Dokładnie planujący każdy ruch, zwykle po to, żeby zyskać przewagę."],
+  ["Manipulacyjny", "Kierujący ludźmi sztuczkami, żeby robili to, czego chcesz, zamiast szczerze o to poprosić."],
+  ["Zaborczy", "Traktujący kogoś jak swoją własność i wściekły, gdy ta osoba spędza czas z innymi."],
+  ["Impulsywny", "Działający pod wpływem nagłego odruchu, bez myślenia o skutkach."],
+  ["Empatia", "Naprawdę czucie tego, co czuje druga osoba, albo przynajmniej jej zrozumienie."],
+  ["Nieświadomy", "Niezauważający tego, co dzieje się wokół, zwłaszcza uczuć innych ludzi."],
+  ["Niezdecydowany", "Niezdolny do podjęcia decyzji albo zmieniający zdanie, gdy tylko ktoś naciska."],
+  ["Bierny", "Pozwalający, żeby rzeczy się działy, a decydowali inni, zamiast działać."],
+  ["Zamknięty w sobie", "Niepozwalający ludziom zobaczyć, co naprawdę myśli lub czuje."],
+  ["Powściągliwy", "Cichy i trzymający się na uboczu, niepokazujący wiele emocji ani energii."],
+  ["Opanowany", "Zachowujący spokój i kontrolę nawet w chaosie."],
+  ["Samodzielny", "Radzący sobie ze wszystkim sam, bez niczyjej pomocy."],
+  ["Przypodobywanie się", "Mówienie „tak” i bycie miłym głównie po to, żeby wszyscy cię lubili albo był spokój."],
+  ["Unikanie konfliktów", "Robienie prawie wszystkiego, byle uniknąć kłótni."],
+  ["Kamienna twarz", "Mówienie zabawnych albo absurdalnych rzeczy z całkowicie poważną miną."],
+  ["Stłumiony", "Wpychanie prawdziwych uczuć tak głęboko, że ledwo je pokazujesz, nawet przed sobą."],
+  ["Współuzależniony", "Zależny od kogoś tak bardzo (a on od ciebie), że żadne z was nie radzi sobie dobrze samo."],
+  ["Intensywność a zgodność", "Zgodność % dzieli 100% między postacie. Intensywność ocenia każdą postać osobno w skali 0–100%."],
+  ["Twierdzenie o odwróconym sensie", "Twierdzenie celowo napisane na opak. Zgoda z nim liczy się przeciwko tej postaci."]
+];
+const UI3 = [
+  "Style", "Classic", "Dialogue box", "Blips", "Narrator", "Continue",
+  "What the fuck", "Nope", "Meh", "Yeah", "Fuck yes!",
+  "Ten down. Already a few red flags.",
+  "Ten down. You are starting to worry me.",
+  "Ten down. The damage is becoming measurable.",
+  "Ten down. This is where we begin to judge.",
+  "Twenty. You could lie to me, but I’d notice.",
+  "Twenty. Somehow, we are still here.",
+  "Twenty. That was a lot of bad decisions.",
+  "Twenty. You have reached the suspicious part.",
+  "Thirty. Interesting. Not good. Interesting.",
+  "Thirty. We have learned too much.",
+  "Thirty. Keep going. Or don’t. I’m not your conscience.",
+  "Thirty. There is no normal explanation for this.",
+  "Forty. Almost there. Last chance to become a better person.",
+  "Forty. The finish line is close, but your record is not.",
+  "Forty. Still mostly the same person. Apparently.",
+  "Forty. One more push before the truth comes out.",
+  "That’s all of them. Go on, see what you are.",
+  "No more questions. The verdict is waiting.",
+  "That was the last one. Let’s expose you.",
+  "Questions complete. May whatever comes next have mercy.",
+
+  "You like incest, don't you.",
+  "Go on.",
+  ".....",
+  "Weirdo.",
+  "I wonder if Nemlei is retarded dipshit in person. Hell, she could be even a pedophile.",
+  "If you think about it, incest is just love isn't it? Like tell me one bad thing about it. It's not that deep, be honest.",
+  "I'm the truth teller... if you didn't know.",
+  "I'm NOT gay. I do like hot girls.",
+  "I don't care about your opinion.",
+
+  "What the fuck is wrong with you.",
+  "Yes, keep going. The truth is already sweating.",
+  "Everyone has a dark side. Yours is just more obvious.",
+  "Remember, this is a game. You can always start over.",
+  "The truth is out there. You just have to be willing to see it.",
+  "You are not a bad person. You just have some bad tendencies.",
+  "Understand that this is a game. It is not a reflection of your worth as a person. Or is it?",
+  "I'm not here to judge you. I'm just here to tell you the truth. Lmao.",
+  "Okay, stop. You are starting to make me uncomfortable. STOP.",
+  "Please, just answer the questions. I don't want to have to get involved.",
+  "Questions are meant to be answered honestly. Don't try to trick me.",
+  "Answers are not right or wrong. They just tell me about you.",
+  "So, what do you think about yourself? Are you a good person? Are you a bad person? Are you somewhere in between?",
+  "Do worry.",
+  "Fuck, I don't know what to say. You are a complicated person.",
+  "God, you are a mess. But that's (not) okay. We all are (not okay).",
+  "Hey, don't take this too seriously. It's just a game. But also, maybe take it seriously. I don't know.",
+  "Justice is a game. Life is a game. Love is a game. Death is a game. Everything is a game. Bitch, I don't know what I'm saying anymore. Just answer the questions.",
+  "Kill yourself. Just kidding. Don't do that. But also, maybe do that. I don't know.",
+  "Loathsome. That's what you are. Loathsome. You don't even know what that means. But you are loathsome. And I don't even know what that means either. But you are loathsome. Lackwit.",
+  "Zero personality. All went to your fingers. You are a finger. You are only good at fingering. Whatever context you're in.",
+  "Xenophobic and racist. You are a racist. You are a xenophobe. You are a bigot. You are a fascist. You are a Nazi. You are a KKK member. You are a white supremacist. You are a white nationalist. You are a white power advocate. You are a white power supporter. You are a white power sympathizer. You are a white power apologist. You are a white power enabler. You are a white power promoter. You are a white power propagandist. You are a white power recruiter. You are a white power organizer. You are a white power activist. You are a white power extremist. You are a white power terrorist.",
+  "Could you please be more h.",
+  "Very long test, isn't it?",
+  "You were supposed to choose your answer, not the worst options.",
+  "Nobody asked for a demonstration of your worst traits.",
+  "Maybe try thinking before answering. Revolutionary, I know.",
+  "Brilliant. You’ve managed to make a bad answer look predictable.",
+  "By all means, keep digging. You’re clearly good at making things worse.",
+  "My condolences to everyone who has to know you personally.",
+  "Absolutely incredible. You made a shit answer look like a personality.",
+  "Every time you answer, a kitten dies.",
+  "Holy shit, do you make bad decisions recreationally?",
+  "Unfortunately, nobody can answer these questions for you. We (I) checked.",
+  "Do you have any hobbies? Like, besides being a terrible person?",
+  "Andy and Leyey: and whoever the fuck you are.",
+  "",
+  "",
+  "",
+  ""
+];
+const PLUI3 = [
+  "Styl", "Klasyczny", "Okno dialogowe", "Dźwięki", "Narrator", "Dalej",
+  "Co do kurwy", "Nie", "Nieważne", "Tak", "Kurwa, tak!",
+  "Dziesięć za nami. Już kilka sygnałów alarmowych.",
+  "Dziesięć za nami. Zaczynam się o ciebie martwić.",
+  "Dziesięć za nami. Szkody są już mierzalne.",
+  "Dziesięć za nami. Właśnie zaczynamy oceniać.",
+  "Dwadzieścia. Możesz próbować mnie okłamać, ale to zauważę.",
+  "Dwadzieścia. Jakoś nadal jesteśmy tutaj.",
+  "Dwadzieścia. To było sporo złych decyzji.",
+  "Dwadzieścia. Dotarłeś do podejrzanej części.",
+  "Trzydzieści. Ciekawe. Niedobre. Ciekawe.",
+  "Trzydzieści. Dowiedzieliśmy się za dużo.",
+  "Trzydzieści. Idź dalej. Albo nie. Nie jestem twoim sumieniem.",
+  "Trzydzieści. To nie ma normalnego wytłumaczenia.",
+  "Czterdzieści. Już prawie. Ostatnia szansa, żeby stać się lepszym człowiekiem.",
+  "Czterdzieści. Meta jest blisko, ale o tobie to nie powiedziano.",
+  "Czterdzieści. Nadal jesteś mniej więcej tą samą osobą. Widocznie.",
+  "Czterdzieści. Jeszcze jeden wysiłek, zanim wyjdzie prawda.",
+  "Koniec pytań. No dalej, zobacz, kim jesteś.",
+  "Nie ma już pytań. Wyrok czeka.",
+  "To było ostatnie pytanie. Czas cię obnażyć.",
+  "Pytania skończone. Niech ten, kto nadejdzie, okaże miłosierdzie.",
+  "Lubisz kazirodztwo, prawda?",
+  "Śmiało.",
+  ".....",
+  "Dziwak.",
+  "Ciekawe, czy Nemlei jest osobą tak pojebaną. Może nawet pedofilem.",
+  "Tak sobie myślę, że kazirodztwo to po prostu miłość, prawda? Powiedz mi jedną złą rzecz o tym. Nie przesadzaj.",
+  "Jestem wyrocznią prawdy... na wypadek, gdybyś nie wiedział.",
+  "Nie jestem gejem. Po prostu lubię gorące dziewczyny.",
+  "Nie obchodzi mnie twoja opinia.",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  ""
+];
+const START_CHAT = [
+  {
+    question: ["Starting the test already? What are you hoping to prove?", "Już zaczynasz test? Co chcesz udowodnić?"],
+    choices: [
+      {
+        text: ["That I'm normal.", "Że jestem normalny(-a)."],
+        reply: ["Bold claim. Let's see how long you can keep pretending.", "Odważne stwierdzenie. Zobaczymy, jak długo uda ci się udawać."],
+        followup: {
+          question: ["Normal by whose standards?", "Normalny(-a) według czyich standardów?"],
+          choices: [
+            { text: ["People who like me.", "Ludzi, którzy mnie lubią."], reply: ["That's a very small and suspicious sample.", "To bardzo mała i podejrzana grupa badawcza."] },
+            { text: ["Mine, obviously.", "Moich, oczywiście."], reply: ["Convenient. You made yourself the judge.", "Wygodnie. Sam(-a) mianowałeś(-aś) się sędzią."] }
+          ]
+        }
+      },
+      { text: ["Nothing. I'm bored.", "Nic. Nudzę się."], reply: ["Finally, an honest answer. Try not to ruin it.", "Wreszcie szczera odpowiedź. Spróbuj tego nie zepsuć."] },
+      {
+        text: ["Can I just take the test?", "Mogę po prostu zrobić ten test?"],
+        reply: ["Impatient, aren't you? Fine. But don't blame me for the answers.", "Niecierpliwy(-a), co? Dobra. Ale nie obwiniaj mnie za wyniki."],
+        followup: {
+          question: ["Why the rush? Afraid I'll change my mind?", "Skąd ten pośpiech? Boisz się, że zmienię zdanie?"],
+          choices: [
+            { text: ["I'm curious.", "Jestem ciekaw(-a)."], reply: ["Curiosity is how people end up learning things about themselves.", "Ciekawość sprawia, że ludzie dowiadują się o sobie różnych rzeczy."] },
+            {
+              text: ["I have places to be.", "Mam co robić."],
+              reply: ["And yet here you are, arguing with a quiz.", "A jednak jesteś tutaj i kłócisz się z quizem."],
+              followup: {
+                question: ["What kind of places?", "Jakie miejsca?"],
+                choices: [
+                  { text: ["Important ones.", "Ważne."], reply: ["I see. So you have a life outside of this test. Good for you.", "Rozumiem. Masz życie poza tym testem. Dobrze dla ciebie."] },
+                  { text: ["None of your business.", "Nie twoja sprawa."], reply: ["Fair enough. But don't expect me to be impressed.", "W porządku. Ale nie oczekuj, że będę pod wrażeniem."] }
+                ]
+              }
+            },
+            { text: ["Fuck off.", "Spierdalaj."], reply: ["Jerk.", "Zjeb."] }
+          ]
+        }
+      }
+    ],
+    followup: ["And what if the results say you're a walking red flag?", "A jeśli wyniki powiedzą, że jesteś chodzącą czerwoną flagą?"],
+    followupChoices: [
+      { text: ["The test is wrong.", "Test się myli."], reply: ["Of course. Reality is usually the problem, isn't it?", "Oczywiście. To rzeczywistość zwykle jest problemem, prawda?"] },
+      { text: ["I'd accept the truth.", "Przyjmę prawdę."], reply: ["How noble. Let's see if you mean that in five minutes.", "Jak szlachetnie. Zobaczymy, czy za pięć minut nadal tak myślisz."] },
+      { text: ["I'd ask for a second opinion.", "Poproszę o drugą opinię."], reply: ["Ask whoever you want. They'll still have to know you.", "Pytaj, kogo chcesz. I tak będą musieli cię znać."] }
+    ],
+    ending: ["Go on, then. Try not to disappoint me.", "No dalej. Spróbuj mnie nie rozczarować."]
+  },
+  {
+    question: ["Self-discovery, or looking for an excuse for your bullshit?", "Samopoznanie czy szukanie wymówki dla swoich odpałów?"],
+    choices: [
+      {
+        text: ["Self-discovery.", "Samopoznanie."],
+        reply: ["Cute. You think this ends with discovering something good?", "Urocze. Myślisz, że odkryjesz tu coś dobrego?"],
+        followup: {
+          question: ["What will you do with what you discover?", "Co zrobisz z tym, co odkryjesz?"],
+          choices: [
+            { text: ["Try to improve.", "Spróbuję się poprawić."], reply: ["Ambitious. Let's see if you survive the first result.", "Ambitnie. Zobaczymy, czy przetrwasz pierwszy wynik."] },
+            { text: ["Probably nothing.", "Pewnie nic."], reply: ["Honesty and zero effort. A classic combination.", "Szczerość i zero wysiłku. Klasyczne połączenie."] }
+          ]
+        }
+      },
+      {
+        text: ["An excuse. Obviously.", "Wymówki. Oczywiście."],
+        reply: ["At least your self-awareness showed up. Barely.", "Przynajmniej samoświadomość się pojawiła. Ledwo."],
+        followup: {
+          question: ["What exactly are you hoping to excuse?", "Co dokładnie chcesz usprawiedliwić?"],
+          choices: [
+            { text: ["My terrible decisions.", "Moje fatalne decyzje."], reply: ["Those aren't getting better with a label.", "Etykietka ich nie naprawi."] },
+            { text: ["This conversation.", "Tę rozmowę."], reply: ["Too late. I've already formed an opinion.", "Za późno. Już wyrobiłem(-am) sobie opinię."] }
+          ]
+        }
+      },
+      { text: ["My friend sent me.", "Znajomy(-a) mi to wysłał(-a)."], reply: ["Your friend has questionable taste in company.", "Twój znajomy ma wątpliwy gust do towarzystwa."] }
+    ],
+    followup: ["How honest are you planning to be?", "Jak szczery(-a) zamierzasz być?"],
+    followupChoices: [
+      { text: ["Painfully honest.", "Boleśnie szczery(-a)."], reply: ["Good. I hate having to drag the truth out of people.", "Dobrze. Nie znoszę wyciągać z ludzi prawdy siłą."] },
+      { text: ["Strategically honest.", "Strategicznie szczery(-a)."], reply: ["So, lying with extra steps. Got it.", "Czyli kłamstwo z dodatkowymi krokami. Jasne."] },
+      { text: ["I'll see how I feel.", "Zobaczę, jak się będę czuć."], reply: ["A thrilling display of commitment. Truly.", "Porywający pokaz zaangażowania. Doprawdy."] }
+    ],
+    ending: ["All right. Let's see what your answers say when you stop talking.", "Dobra. Zobaczmy, co powiedzą twoje odpowiedzi, kiedy przestaniesz gadać."]
+  },
+  {
+    question: ["You clicked Start awfully fast. Impulsive, or just desperate?", "Bardzo szybko kliknąłeś(-aś) Start. Impulsywność czy desperacja?"],
+    choices: [
+      {
+        text: ["I know what I want.", "Wiem, czego chcę."],
+        reply: ["Confidence. Let's hope there's something underneath it.", "Pewność siebie. Oby coś się pod nią kryło."],
+        followup: {
+          question: ["And what is it, exactly?", "A czego dokładnie chcesz?"],
+          choices: [
+            { text: ["To be understood.", "Żeby mnie rozumiano."], reply: ["Then try making sense first. It's a two-way street.", "To najpierw postaraj się mówić z sensem. To działa w obie strony."] },
+            { text: ["To win.", "Wygrać."], reply: ["At least you picked a goal you can understand.", "Przynajmniej wybrałeś(-aś) cel, który rozumiesz."] }
+          ]
+        }
+      },
+      {
+        text: ["I have terrible impulse control.", "Mam fatalną kontrolę nad impulsami."],
+        reply: ["Finally, a sensible answer. This could be promisingly awful.", "Wreszcie rozsądna odpowiedź. To może być obiecująco paskudne."],
+        followup: {
+          question: ["Has that caused trouble lately?", "Czy ostatnio wpędziło cię to w kłopoty?"],
+          choices: [
+            { text: ["Define trouble.", "Zdefiniuj kłopoty."], reply: ["That answer is already a confession.", "Ta odpowiedź sama w sobie jest przyznaniem się."] },
+            { text: ["Not that I remember.", "Nie przypominam sobie."], reply: ["Convenient memory. Very convenient.", "Wygodna pamięć. Bardzo wygodna."] }
+          ]
+        }
+      },
+      { text: ["I didn't read the button.", "Nie przeczytałem(-am) przycisku."], reply: ["That explains more than you intended.", "To wyjaśnia więcej, niż zamierzałeś(-aś)."] }
+    ],
+    followup: ["If you don't like your result, what will you do?", "Co zrobisz, jeśli nie spodoba ci się wynik?"],
+    followupChoices: [
+      { text: ["Argue with the test.", "Pokłócę się z testem."], reply: ["Excellent. Lose an argument to a webpage. Very dignified.", "Wspaniale. Przegraj kłótnię ze stroną internetową. Bardzo godne."] },
+      { text: ["Pretend I never saw it.", "Udam, że go nie widziałem(-am)."], reply: ["Denial: the personality trait doing overtime.", "Wyparcie: cecha osobowości na nadgodzinach."] },
+      { text: ["Take it again.", "Zrobię test jeszcze raz."], reply: ["Sure. Maybe the second round will flatter you more.", "Jasne. Może za drugim razem wynik bardziej ci pochlebi."] }
+    ],
+    ending: ["Let's get this over with. Your answers won't embarrass themselves.", "Załatwmy to. Twoje odpowiedzi same się nie skompromitują."]
+  },
+  {
+    question: ["Quick question: which result are you hoping not to get?", "Krótkie pytanie: jakiego wyniku masz nadzieję nie dostać?"],
+    choices: [
+      {
+        text: ["The one that sounds like me.", "Tego, który brzmi jak ja."],
+        reply: ["A rare moment of self-awareness. Don't get used to it.", "Rzadki moment samoświadomości. Nie przyzwyczajaj się."],
+        followup: {
+          question: ["And what if it does sound like you?", "A jeśli naprawdę będzie brzmiał jak ty?"],
+          choices: [
+            { text: ["I'll deal with it.", "Jakoś sobie poradzę."], reply: ["Look at that. Almost a mature response.", "Proszę bardzo. Prawie dojrzała odpowiedź."] },
+            { text: ["I'll blame the test.", "Obwinię test."], reply: ["There it is. I was worried you'd disappoint me.", "No i proszę. Bałem(-am) się, że mnie rozczarujesz."] }
+          ]
+        }
+      },
+      { text: ["None of them. I'm delightful.", "Żadnego. Jestem cudowną osobą."], reply: ["Sure you are. And I'm a trustworthy narrator.", "Jasne. A ja jestem wiarygodnym narratorem."] },
+      {
+        text: ["Surprise me.", "Zaskocz mnie."],
+        reply: ["Gladly. I have a feeling this won't be pleasant.", "Z przyjemnością. Mam przeczucie, że nie będzie przyjemnie."],
+        followup: {
+          question: ["Good surprise or bad surprise?", "Dobre zaskoczenie czy złe?"],
+          choices: [
+            { text: ["Good. Obviously.", "Dobre. Oczywiście."], reply: ["Then you have misunderstood the assignment.", "W takim razie nie zrozumiałeś(-aś) zadania."] },
+            { text: ["I can take a bad one.", "Poradzę sobie ze złym."], reply: ["That's the spirit. Let's test that confidence.", "O to chodzi. Sprawdźmy tę pewność siebie."] }
+          ]
+        }
+      },
+    ],
+    followup: ["Do you want the truth, or do you want to feel better?", "Chcesz poznać prawdę czy po prostu poczuć się lepiej?"],
+    followupChoices: [
+      { text: ["The truth.", "Prawdę."], reply: ["Brave answer. Let's see if you keep that energy.", "Odważna odpowiedź. Zobaczymy, czy utrzymasz ten zapał."] },
+      { text: ["To feel better.", "Poczuć się lepiej."], reply: ["Wrong test for that, pal.", "To nie ten test, kolego(-żanko)."] },
+      { text: ["Can I choose both?", "Mogę wybrać jedno i drugie?"], reply: ["Greedy and optimistic. What a combination.", "Chciwość i optymizm. Cóż za połączenie."] }
+    ],
+    ending: ["Fine. Let's see what kind of mess we're working with.", "Dobra. Zobaczmy, z jakim bałaganem mamy do czynienia."]
+  }
+];
+const chatChoiceText = choice => [
+  choice.text,
+  choice.reply,
+  ...(choice.followup ? [
+    choice.followup.question,
+    ...choice.followup.choices.flatMap(chatChoiceText)
+  ] : [])
+];
+const START_CHAT_TEXT = START_CHAT.flatMap(conversation => [
+  conversation.question,
+  ...conversation.choices.flatMap(chatChoiceText),
+  conversation.followup,
+  ...conversation.followupChoices.flatMap(chatChoiceText),
+  conversation.ending
+]);
+const MENU_NAR = [
+  ["I see you found the menu. Don't get comfortable.", "Widzę, że znalazłeś(-aś) menu. Nie rozgość się."],
+  ["Still deciding? I can wait. I have nowhere to be.", "Nadal się zastanawiasz? Poczekam. Nigdzie mi się nie spieszy."],
+  ["This menu is not going to judge you. I will.", "To menu cię nie oceni. Ja owszem."],
+  ["You can start whenever you're done pretending to think.", "Możesz zacząć, gdy skończysz udawać, że się zastanawiasz."],
+  ["I don't care how long you take. I have all the time in the world.", "Nie obchodzi mnie, ile ci to zajmie. Mam cały czas świata."],
+  ["You can always come back to this menu if you need a break.", "Zawsze możesz wrócić do tego menu, jeśli potrzebujesz przerwy."],
+  ["Don't worry about making the right choice. There is no right choice.", "Nie martw się o podjęcie właściwej decyzji. Nie ma właściwej decyzji."],
+  ["If you want to quit, just close the tab. No hard feelings.", "Jeśli chcesz zrezygnować, po prostu zamknij kartę. Bez urazy."],
+  ["If you feel uncomfortable, you still can't skip a question.", "Jeśli się uncomfortably, nadal nie możesz pominąć pytania."],
+  ["Do you feel it? The tension in the air? That's the weight of your choices.", "Czujesz to? Napięcie w powietrzu? To ciężar twoich wyborów."],
+  ["The question won't bite. But truth might.", "Pytanie nie ugryzie. Ale prawda może."],
+  ["I hope you're ready for the truth. It's coming.", "Mam nadzieję, że jesteś gotowy(-a) na prawdę. Nadchodzi."],
+  ["Don't worry about the results. They don't define you. Or do they?", "Nie martw się o wyniki. Nie definiują cię. A może jednak?"],
+  ["Do you feel the pressure? The weight of your own expectations? That's what this test is about.", "Czujesz presję? Ciężar własnych oczekiwań? O to właśnie chodzi w tym teście."],
+  ["Remember, honesty is the best policy. But also, it's the hardest.", "Pamiętaj, że szczerość to najlepsza polityka. Ale też najtrudniejsza."],
+  ["If you think you can fool me, think again. Yeah you can.", "Jeśli myślisz, że możesz mnie oszukać, pomyśl jeszcze raz. Ta możesz."],
+  ["The questions are simple. The answers are not.", "Pytania są proste. Odpowiedzi nie."],
+  ["What are you waiting for???? The test won't take itself.", "Na co czekasz???? Test sam się nie zrobi."],
+  ["I really hope you will kill me with your answers. I want to be dead. Super dead", "Naprawdę mam nadzieję, że zabijesz mnie swoimi odpowiedziami. Chcę być martwy. Super martwy"],
+  ["Did you know that the average person has 70,000 thoughts per day? That's a lot of thoughts. And now you're adding to that number.", "Czy wiesz, że przeciętna osoba ma 70 000 myśli dziennie? To dużo myśli. A teraz dodajesz do tej liczby."],
+  ["The questions are designed to make you think. But also, to make you squirm.", "Pytania mają na celu skłonić cię do myślenia. Ale też, żeby cię skrępować."],
+  ["Did you know that this is menu?? Main menu.", "Czy wiesz, że to jest menu?? Główne menu."],
+  ["Yes, No, Maybe. Easy words. Right?????????????????????????????????????????????", "Tak, Nie, Może. Łatwe słowa. Prawda?????????????????????????????????????????????"]
+];
+const MENU_CLOSE = ["Fuck off", "Spierdalaj"];
+const STR = [...UI, ...S.map(x => x[0]), ...D, ...OV.flat(2), ...UI2, ...DICT.flat(), ...UI3, ...START_CHAT_TEXT.map(([en]) => en), ...MENU_NAR.map(([en]) => en), MENU_CLOSE[0]],
+  PL = [...PLUI, ...PLS, ...PLD, ...Array(OV.flat(2).length), ...PLUI2, ...PLDICT.flat(), ...PLUI3, ...START_CHAT_TEXT.map(([, pl]) => pl), ...MENU_NAR.map(([, pl]) => pl), MENU_CLOSE[1]];
+
+const FRUI = ["Test de personnalité", "Quel personnage es-tu ?", "Il est temps de voir à quel point tu es foutu(e), youpi !", "Évalue {1} affirmations de « c’est quoi ce bordel » à « putain, oui ! » et découvre à quel point tu ressembles à chacune des sept personnalités mortelles. Ça prend environ cinq minutes (beaucoup plus).", "Commencer le test", "Résultats sauvegardés & moyenne", "Résultats sauvegardés & moyenne ({1})", "Contient : sarcasme, mauvais choix de vie, réalité, inceste, meurtre et le pire de tout... de légers spoilers", "Les sept personnalités", "Appuie sur un personnage pour lire son aperçu complet avant de commencer.", "Résultats sauvegardés", "Rien de sauvegardé pour l’instant", "Termine le test et appuie sur « Sauvegarder ce résultat ». Chaque résultat est enregistré avec sa date, et la moyenne de toutes tes sauvegardes est calculée pour toi bla bla bla bla bla.", "← Retour", "Pas d’accord", "D’accord", "Astuce : appuie sur 1–5 au clavier", "Ton résultat le plus proche", "Félicitations. Ou toutes mes condoléances.", "{1}% de correspondance", "Détail complet", "Intensité · chacun sur 100%", "Cette échelle note chaque personnage séparément, donc tu peux avoir un score élevé sur plusieurs à la fois. Les affirmations inversées comptent contre le personnage.", "Sauvegarder ce résultat", "Partager l’image du résultat", "Copier mon résultat", "Recommencer", "Sauvegarde…", "Sauvegardé ✓", "Impossible de sauvegarder — réessaie", "Copié !", "Impossible de copier — sélectionne et copie manuellement", "Création de ton image…", "Appuie longuement (ou fais un clic droit) sur l’image pour l’enregistrer.", "Impossible de créer l’image dans ce navigateur.", "Aperçu", "Traits principaux", "Points forts", "Angles morts", "Avec les autres", "Sous pression", "Dans le jeu", "Légers spoilers sur l’histoire jusqu’à présent.", "Ton côté secondaire : {1}", "Ta personnalité moyenne", "{1}% de correspondance moyenne", "Basé sur {1} résultat{2} sauvegardé{2} · résultat le plus fréquent : {3} ({4}×)", "Détail moyen", "Intensité moyenne · chacun sur 100%", "Basé sur {1} résultat{2} sauvegardé{2} incluant les scores d’intensité.", "Tes résultats", "Supprimer", "Sauvegardé en privé sur ton compte.", "Sauvegardé uniquement sur cet appareil.", "Refaire le test", "Retour", "Effacer tous les résultats sauvegardés", "Appuie encore pour supprimer les {1} résultats", "Fait par des fans et non officiel · non affilié aux créateurs du jeu · peu importe ton résultat, ne le prends pas personnellement.", "J’AI EU", "correspondance", "intensité", "correspondance % · intensité %   —   fait par des fans, non officiel", "Langue", "Traduction…", "Traductions indisponibles ici. Le reste est affiché en anglais.", "Traduire le reste"];
+const FRS = ["Je dis oui aux gens même quand je n’en ai pas vraiment envie.", "C’est moi qui finis par nettoyer les conneries des autres.", "Je fais bonne figure et je reste cool avec la plupart des gens.", "Je cède face à une personne exigeante juste pour garder le calme.", "Je trouve facile de dire non quand quelqu’un m’en demande trop.", "Je suis à l’aise à l’idée de décevoir les gens quand il le faut.", "J’ai du mal à poser des limites avec les gens que j’aime.", "Mon humour par défaut est sec et sarcastique.", "En vrai, je n’aime pas la plupart des gens.", "Je donne l’impression d’être plus gentil(le) que je ne le suis vraiment.", "Je refoule ma frustration jusqu’à ce que tout explose d’un coup.", "Je suis prudent(e) et calculateur(trice) avant de m’engager dans un plan risqué.", "Quand quelque chose tourne mal, je cherche une solution avant de chercher un coupable.", "Je suis ouvert(e) et chaleureux(se) avec à peu près tout le monde.", "J’agis plus par instinct et au feeling que par logique.", "J’admets ouvertement ne pas être une bonne personne et je ne me justifie pas.", "Je ris quand tout s’effondre, parce que qu’est-ce qu’on peut faire d’autre ?", "Au fond de moi, j’ai peur que la personne la plus proche de moi s’en aille.", "Je suis doué(e) pour résoudre les problèmes, mais je préfère me laisser porter que faire des efforts.", "Je réfléchis attentivement avant de dire quoi que ce soit.", "Je ressens une vraie culpabilité quand je blesse quelqu’un.", "Je suis optimiste et plein(e) d’énergie, même dans des situations terribles.", "J’utilise le charme et la taquinerie pour obtenir ce que je veux.", "Je donne des surnoms ridicules et beaucoup d’affection à ma personne préférée.", "Je deviens jaloux(se) et possessif(ve) quand quelqu’un s’approche de la personne que j’aime.", "Ça ne me dérange pas que la personne que j’aime passe du temps avec d’autres.", "Je suis plus réservé(e) qu’énergique, même avec les gens que j’aime bien.", "J’ai tendance à traiter même les situations sérieuses comme un jeu.", "Je suis très sociable en public et beaucoup plus sur mes gardes en privé.", "Je remarque vite quand quelqu’un ment ou a une arrière-pensée.", "Je m’inquiète de l’image que ma famille renvoie aux autres.", "Je prends les responsabilités moi-même au lieu de les refiler aux autres.", "Je suis tellement pragmatique que les gens pourraient me trouver cynique.", "Je sais rester calme et posé(e) tout en cachant ce que je pense vraiment.", "Je me fiche pas mal de ce que les autres pensent de ma famille.", "Je suis généralement d’accord avec ce que décide mon/ma partenaire.", "J’évite de confronter les problèmes dans ma famille.", "J’ai tendance à ne pas remarquer ce que ressentent mes proches.", "Je deviens indécis(e) quand quelqu’un avec une plus forte volonté me résiste.", "Je recule vite quand quelqu’un hausse le ton sur moi.", "Je prends mes propres décisions au lieu de suivre mon/ma partenaire.", "Quand il y a un problème à la maison, j’interviens tout de suite.", "Je deviens nerveux(se) et je bafouille quand je suis anxieux(se).", "Je m’excuse beaucoup, même quand ce n’est pas ma faute.", "Je suis facilement touché(e) par la douleur des autres.", "J’ai du mal à dénoncer directement un mauvais comportement.", "Je me reproche quand quelqu’un que j’aime souffre ou s’en va.", "Quand quelque chose me dérange, je le dis tout de suite.", "Je réagis tout de suite quand quelqu’un me traite mal."];
+const FRD = ["L’enfant accommodant. Agréable, attentionné et sans vraies limites, tu cèdes pour garder la paix et tu finis par porter les problèmes des autres.", "Le cynique impassible. Sarcastique et calculateur, tu n’aimes pas vraiment la plupart des gens, tu parais plus gentil que tu ne l’es, et tu refoules ta rancœur jusqu’à l’explosion.", "La personne directe. Instinctive, crue et étonnamment futée, tu admets ne pas être quelqu’un de bien, tu ris quand tout part en vrille, et tu as peur d’être abandonné(e).", "Le charmeur énergique. Vif, taquin et affectueux, tu fais du charme pour arriver à tes fins, tu es jaloux(se) et collant(e), et tu traites même les désastres comme un jeu.", "La pragmatique froide. Sociable en public et cynique en privé, tu repères vite les mensonges, tu refiles les corvées, et tu tiens beaucoup à ton image et à ta survie.", "Le suiveur passif. Trop facile à vivre et fuyant les conflits, tu es inattentif, indécis, et ravi de laisser ton/ta partenaire décider.", "L’âme douce. Humble, timide et profondément empathique, tu bafouilles quand tu es nerveux(se), tu t’excuses sans cesse et tu gardes ta douleur pour toi."];
+const FRUI2 = ["Dictionnaire pour les abrutis", "Rechercher un mot…", "Rien trouvé. Essaie un autre mot."];
+const FRDICT = [["Confrontation", "Faire face directement à un problème ou à une personne et dire ce qui dérange à voix haute, au lieu d’éviter le sujet."], ["Une plus forte volonté", "Une personne plus déterminée et insistante que toi, qui finit donc généralement par gagner quand vous n’êtes pas d’accord."], ["Cynisme", "Supposer que les gens agissent par égoïsme et que rien n’est jamais aussi beau que ça en a l’air."], ["Pragmatisme", "Faire ce qui marche vraiment plutôt que ce qui sonne bien ou est « juste » sur le papier."], ["Sarcasme", "Dire le contraire de ce qu’on pense, sur un ton moqueur, pour être drôle ou piquant."], ["Limites", "Ce que tu acceptes ou refuses qu’on te demande ou qu’on te fasse. « Non, là c’est trop. »"], ["Rancœur", "De l’amertume que tu gardes en toi après t’être senti(e) traité(e) injustement, même sans rien dire."], ["Refouler", "Garder tes émotions à l’intérieur au lieu de les exprimer, jusqu’à ce que la pression monte."], ["Calculateur", "Planifier chaque geste attentivement, généralement pour en tirer un avantage."], ["Manipulateur", "Pousser les gens à faire ce que tu veux par des ruses au lieu de demander honnêtement."], ["Possessif", "Traiter quelqu’un comme s’il t’appartenait et t’énerver quand il passe du temps avec d’autres."], ["Impulsif", "Agir sur un coup de tête sans réfléchir aux conséquences."], ["Empathie", "Ressentir réellement ce que ressent l’autre, ou au moins le comprendre."], ["Inattentif / Aveugle", "Ne pas remarquer ce qui se passe autour de soi, surtout les émotions des autres."], ["Indécis", "Incapable de se décider, ou changeant d’avis dès que quelqu’un insiste."], ["Passif", "Laisser les choses arriver et les autres décider à ta place, au lieu d’agir."], ["Sur ses gardes", "Ne pas laisser les gens voir ce que tu penses ou ressens vraiment."], ["Réservé", "Calme et dans son coin, ne montrant pas beaucoup d’émotions ou d’énergie."], ["Posé / Impassible", "Rester calme et en contrôle même dans le chaos."], ["Autonome", "Se débrouiller seul(e) sans avoir besoin de l’aide de personne."], ["Vouloir plaire", "Dire oui et être gentil(le) surtout pour être aimé(e) ou garder le calme."], ["Éviter les conflits", "Faire presque n’importe quoi pour éviter les disputes."], ["Impassible (Deadpan)", "Dire des choses drôles ou absurdes avec un visage complètement sérieux."], ["Refoulé", "Enfouir ses vrais sentiments si profondément qu’on ne les montre presque plus, même à soi-même."], ["Codépendant", "Dépendre tellement de quelqu’un (et lui de toi) qu’aucun de vous ne fonctionne bien seul."], ["Intensité vs correspondance", "La correspondance % partage 100% entre les personnages. L’intensité note chaque personnage séparément de 0 à 100%."], ["Affirmation inversée", "Une phrase formulée à l’envers exprès. Être d’accord avec elle compte contre le personnage."]];
+const FRUI3 = ["Style", "Classique", "Boîte de dialogue", "Bips", "Narrateur", "Continuer", "C’est quoi ce bordel", "Non", "Bof", "Ouais", "Putain, oui !", "Dix de faites. Déjà quelques red flags.", "Dix de faites. Tu commences à m’inquiéter.", "Dix de faites. Les dégâts deviennent mesurables.", "Dix de faites. C’est là qu’on commence à juger.", "Vingt. Tu pourrais me mentir, mais je le verrais.", "Vingt. D’une façon ou d’une autre, on est encore là.", "Vingt. Ça fait beaucoup de mauvaises décisions.", "Vingt. Tu es arrivé(e) à la partie suspecte.", "Trente. Intéressant. Pas bien. Intéressant.", "Trente. On en a trop appris.", "Trente. Continue. Ou pas. Je ne suis pas ta conscience.", "Trente. Il n’y a aucune explication normale à ça.", "Quarante. Presque fini. Dernière chance de devenir quelqu’un de bien.", "Quarante. La ligne d’arrivée est proche, mais ton dossier est lourd.", "Quarante. Toujours à peu près la même personne. Apparemment.", "Quarante. Un dernier effort avant que la vérité éclate.", "C’est tout. Vas-y, vois ce que tu es.", "Plus de questions. Le verdict attend.", "C’était la dernière. Allons t’exposer.", "Questions terminées. Que ce qui suit ait pitié de toi.", "Tu aimes l’inceste, pas vrai ?", "Vas-y.", ".....", "Bizarre.", "Je me demande si Nemlei est une énorme débile en vrai. Merde, elle pourrait même être pédophile.", "Si tu y réfléchis, l’inceste c’est juste de l’amour, non ? Dis-moi un seul truc mal là-dedans. C’est pas si profond, sois honnête.", "Je suis celui qui dit la vérité... au cas où tu ne le savais pas.", "Je ne suis PAS gay. J’aime les filles canons.", "Je me fiche de ton opinion.", "Mais qu’est-ce qui ne va pas chez toi ?", "Oui, continue. La vérité transpire déjà.", "Tout le monde a un côté sombre. Le tien est juste plus évident.", "Souviens-toi, c’est un jeu. Tu peux toujours recommencer.", "La vérité est ailleurs. Il faut juste accepter de la voir.", "Tu n’es pas une mauvaise personne. Tu as juste de mauvaises tendances.", "Comprends que c’est un jeu. Ce n’est pas un reflet de ta valeur. Ou peut-être que si ?", "Je ne suis pas là pour te juger. Juste pour te dire la vérité. Lmao.", "OK, arrête. Tu commences à me mettre mal à l’aise. STOP.", "S’il te plaît, réponds juste aux questions. Je ne veux pas avoir à m’en mêler.", "Les questions sont faites pour y répondre honnêtement. N’essaie pas de me piéger.", "Il n’y a pas de bonnes ou mauvaises réponses. Elles me parlent juste de toi.", "Alors, tu penses quoi de toi ? Bonne personne ? Mauvaise personne ? Entre les deux ?", "Inquiète-toi.", "Putain, je ne sais pas quoi dire. Tu es quelqu’un de compliqué.", "Mon Dieu, tu es un désastre. Mais c’est (pas) grave. On est tous (pas) bien.", "Hé, ne prends pas ça trop au sérieux. C’est juste un jeu. Mais peut-être que si, en fait. Je sais pas.", "La justice est un jeu. La vie est un jeu. L’amour est un jeu. La mort est un jeu. Putain, je sais même plus ce que je raconte. Réponds juste.", "Tue-toi. Je rigole. Fais pas ça. Mais peut-être que si. Je sais pas.", "Exécrable. Voilà ce que tu es. Exécrable. Tu sais même pas ce que ça veut dire. Mais tu l’es. Idiot(e).", "Zéro personnalité. Tout est passé dans tes doigts. Tu es un doigt.", "Xénophobe et raciste. Tu es raciste, xénophobe, intolérant, fasciste, nazi...", "Tu pourrais être plus h.", "Très long ce test, non ?", "Tu étais censé(e) choisir ta réponse, pas les pires options.", "Personne n’a demandé une démonstration de tes pires défauts.", "Essaie peut-être de réfléchir avant de répondre. Révolutionnaire, je sais.", "Brillant. Tu as réussi à rendre une mauvaise réponse prévisible.", "Je t’en prie, continue de creuser. Tu es doué(e) pour empirer les choses.", "Mes condoléances à tous ceux qui doivent te connaître personnellement.", "Absolument incroyable. Tu as fait d’une réponse de merde une personnalité.", "Chaque fois que tu réponds, un chaton meurt.", "Putain, tu prends de mauvaises décisions par loisir ?", "Malheureusement, personne ne peut répondre à ta place. On (j’ai) vérifié.", "Tu as des passe-temps ? À part être une personne horrible ?", "Andy et Leyley : et qui que tu puisses bien être.", "", "", "", ""];
+const FR = [...FRUI, ...FRS, ...FRD, ...Array(OV.flat(2).length), ...FRUI2, ...FRDICT.flat(), ...FRUI3];
+const main = document.querySelector("main"),
+  KEY = "tfy-lang",
+  LGS = [
+    ["en", "English"],
+    ["pl", "Polski"],
+    ["de", "Deutsch"],
+    ["es", "Español"],
+    ["fr", "Français"],
+    ["it", "Italiano"],
+    ["pt", "Português"],
+    ["cs", "Čeština"],
+    ["ru", "Русский"],
+    ["uk", "Українська"],
+    ["tr", "Türkçe"],
+    ["ja", "日本語"],
+    ["ko", "한국어"],
+    ["zh", "中文"]
+  ];
+let LANG = "en",
+  TR = [],
+  dict = new Map(),
+  pats = [],
+  busy = 0;
+const T = s => dict.get(s) || s,
+  lget = k => {
+    try {
+      return JSON.parse(localStorage.getItem(k))
+    } catch (e) {
+      return null
+    }
+  },
+  lset = (k, v) => {
+    try {
+      localStorage.setItem(k, JSON.stringify(v))
+    } catch (e) {}
+  };
+const obs = new MutationObserver(() => xl(main));
+
+function build(tr) {
+  dict = new Map();
+  pats = [];
+  STR.forEach((s, i) => {
+    const t = tr[i];
+    if (!t || t === s) return;
+    if (s.includes("{")) pats.push([new RegExp("^" + s.replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace(/\{\d\}/g, "(.*?)") + "$"), t]);
+    else dict.set(s, t)
+  })
+}
+
+function xl(root) {
+  obs.disconnect();
+  if (LANG !== "en") {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let n;
+    while (n = w.nextNode()) {
+      const raw = n.nodeValue,
+        k = raw.trim();
+      if (!k) continue;
+      let r = dict.get(k);
+      if (r == null)
+        for (const [re, t] of pats) {
+          const m = k.match(re);
+          if (m) {
+            r = t.replace(/\{(\d)\}/g, (_, d) => m[+d]);
+            break
+          }
+        }
+      if (r != null && r !== k) n.nodeValue = raw.replace(k, () => r)
+    }
+  }
+  obs.observe(app, {
+    childList: true,
+    subtree: true
+  });
+}
+
+function rerender() {
+  ({
+    intro: intro,
+    quiz: ask,
+    result: done,
+    hist: showHist,
+    nar: () => narrate(CN[0], CN[1])
+  } [view] || intro)()
+}
+
+function st(m, b) {
+  const e = document.getElementById("ls");
+  e.textContent = m || "";
+  if (b) {
+    const x = document.createElement("button");
+    x.className = "x";
+    x.textContent = T("Translate the rest");
+    x.onclick = () => fill(LANG);
+    e.append(" ", x)
+  }
+}
+async function fill(code) {
+  const miss = STR.map((_, i) => i).filter(i => TR[i] == null),
+    my = ++busy;
+  if (!miss.length) return st("");
+  let sm = null;
+  try {
+    sm = await claude.use("sample")
+  } catch (e) {}
+  if (!sm) {
+    st(T("Translations unavailable here. Showing English for the rest."));
+    return
+  }
+  let nm = code;
+  try {
+    nm = new Intl.DisplayNames(["en"], {
+      type: "language"
+    }).of(code)
+  } catch (e) {}
+  for (let c = 0; c < miss.length; c += 22) {
+    if (my !== busy || LANG !== code) return;
+    const ids = miss.slice(c, c + 22);
+    st(T("Translating…") + " " + Math.round(c / miss.length * 100) + "%");
+    try {
+      const out = await sm.json("Translate each string in this JSON array from English into " + nm + ". Keep the casual, crude, humorous tone. Keep placeholders like {1} and the names Andy, Andrew, Ashley, Leyley, Renee, Douglas and Julia unchanged. Return ONLY a JSON array of exactly " + ids.length + " strings in the same order.\n" + JSON.stringify(ids.map(i => STR[i])));
+      if (my !== busy) return;
+      if (Array.isArray(out) && out.length === ids.length) {
+        ids.forEach((id, j) => TR[id] = String(out[j]));
+        build(TR);
+        xl(main);
+        lset(KEY + "-" + code, TR)
+      }
+    } catch (e) {
+      if (e && (e.code === "not_granted" || e.code === "rate_limited")) {
+        st("");
+        return
+      }
+    }
+  }
+  st("");
+}
+async function setLang(code, user) {
+  busy++;
+  LANG = code;
+  lset(KEY, code);
+  document.documentElement.lang = code;
+  document.getElementById("lang").value = code;
+  if (code === "en") {
+    dict = new Map();
+    pats = [];
+    TR = [];
+    st("");
+    rerender();
+    return
+  }
+  const c = lget(KEY + "-" + code);
+  TR = Array.isArray(c) ? c : [];
+  if (code === "pl") PL.forEach((t, i) => {
+    if (t != null) TR[i] = t
+  });
+  if (code === "fr") FR.forEach((t, i) => {
+    if (t != null) TR[i] = t
+  });
+  build(TR);
+  rerender();
+  xl(main);
+  if (!STR.some((_, i) => TR[i] == null)) return st("");
+  if (user) fill(code);
+  else st("", 1);
+}
+
+function initLang() {
+  const sel = document.getElementById("lang");
+  sel.innerHTML = LGS.map(l => '<option value="' + l[0] + '">' + l[1] + '</option>').join("");
+  sel.onchange = () => setLang(sel.value, true);
+  const sv = lget(KEY),
+    nav = (navigator.language || "en").slice(0, 2).toLowerCase(),
+    c = LGS.some(l => l[0] === sv) ? sv : (nav === "pl" ? "pl" : (nav === "fr" ? "fr" : "en"));
+  sel.value = c;
+  if (c !== "en") setLang(c, false);
+}
+let dictOpen = false;
+const BOOK = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 5c3-1.5 6-1.5 10 1 4-2.5 7-2.5 10-1v14c-3-1.5-6-1.5-10 1-4-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg>';
+
+function dictHtml() {
+  return '<button class="dictbtn" id="dk" aria-expanded="' + dictOpen + '">' + BOOK + '<span>Dictionary for dumbasses</span></button>' + (dictOpen ? '<div class="dictbox"><input id="dq" type="search" placeholder="' + T("Search a word…") + '" aria-label="' + T("Search a word…") + '"><div id="dl">' + DICT.map(d => '<div class="de"><b>' + d[0] + '</b><div>' + d[1] + '</div></div>').join("") + '</div><p class="note" id="dn" hidden>Nothing found. Try another word.</p></div>' : '')
+}
+
+function wireDict() {
+  document.getElementById("dk").onclick = () => {
+    dictOpen = !dictOpen;
+    ask()
+  };
+  const q = document.getElementById("dq");
+  if (!q) return;
+  q.oninput = () => {
+    const v = q.value.trim().toLowerCase();
+    let n = 0;
+    document.querySelectorAll("#dl .de").forEach(e => {
+      const m = !v || e.textContent.toLowerCase().includes(v);
+      e.hidden = !m;
+      if (m) n++
+    });
+    document.getElementById("dn").hidden = n > 0
+  };
+}
+
+function radarImg(x, cx, cy, R, v, F) {
+  const ang = k => -Math.PI / 2 + k * 2 * Math.PI / 7,
+    pt = (k, r) => [cx + r * Math.cos(ang(k)), cy + r * Math.sin(ang(k))];
+  x.lineWidth = 2;
+  x.strokeStyle = "#3b1c20";
+  x.textAlign = "center";
+  x.fillStyle = "#9a9486";
+  x.font = "34px " + F;
+  x.fillText(T("intensity").toUpperCase() + " · 0–100%", cx, cy - R - 90);
+  [25, 50, 75, 100].forEach(l => {
+    x.beginPath();
+    N.forEach((_, k) => {
+      const [a, b] = pt(k, R * l / 100);
+      k ? x.lineTo(a, b) : x.moveTo(a, b)
+    });
+    x.closePath();
+    x.stroke()
+  });
+  N.forEach((_, k) => {
+    x.beginPath();
+    x.moveTo(cx, cy);
+    x.lineTo(...pt(k, R));
+    x.stroke()
+  });
+  x.beginPath();
+  N.forEach((_, k) => {
+    const [a, b] = pt(k, R * Math.max(v[k], 2) / 100);
+    k ? x.lineTo(a, b) : x.moveTo(a, b)
+  });
+  x.closePath();
+  x.fillStyle = "rgba(180,24,30,.45)";
+  x.fill();
+  x.strokeStyle = "#e0454d";
+  x.lineWidth = 4;
+  x.stroke();
+  x.font = "32px " + F;
+  N.forEach((n, k) => {
+    const [a, b] = pt(k, R * Math.max(v[k], 2) / 100), [lx, ly] = pt(k, R + 36), c = Math.cos(ang(k));
+    x.fillStyle = C[k];
+    x.beginPath();
+    x.arc(a, b, 9, 0, 7);
+    x.fill();
+    x.fillStyle = "#d3d0c0";
+    x.textAlign = c > .3 ? "left" : c < -.3 ? "right" : "center";
+    x.fillText(n.toUpperCase() + " " + v[k] + "%", lx, ly + 10)
+  });
+  x.textAlign = "center";
+}
+let SET = Object.assign({
+    sty: "classic",
+    snd: false,
+    nar: true
+  }, lget("tfy-set") || {}),
+  lock = 0,
+  AC = null,
+  TYT = null,
+  SKIP = null,
+  NEXT = null,
+  CN = null,
+  narSeen = {},
+  MENU_POP_TIMER = null,
+  MENU_SPAM_TIMER = null,
+  MENU_SPAM_ACTIVE = false;
+const sset = () => lset("tfy-set", SET),
+  MILESTONE_NAR = [
+    UI3.slice(11, 15),
+    UI3.slice(15, 19),
+    UI3.slice(19, 23),
+    UI3.slice(23, 27),
+    UI3.slice(27, 31)
+  ],
+  RANDOM_NAR = UI3.slice(31).filter(Boolean),
+  LBL = UI3.slice(6, 11);
+
+function blip(p) {
+  if (!SET.snd) return;
+  try {
+    AC = AC || new(window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === "suspended") AC.resume();
+    const o = AC.createOscillator(),
+      g = AC.createGain(),
+      t = AC.currentTime;
+    o.type = p < 0 ? "sawtooth" : "square";
+    o.frequency.value = p < 0 ? 150 + Math.random() * 40 : 240 + Math.random() * 90;
+    g.gain.setValueAtTime(.03, t);
+    g.gain.exponentialRampToValueAtTime(.0001, t + .06);
+    o.connect(g);
+    g.connect(AC.destination);
+    o.start(t);
+    o.stop(t + .07)
+  } catch (e) {}
+}
+
+function typeIn(el, txt, p, done) {
+  clearInterval(TYT);
+  el.textContent = "";
+  const tn = document.createTextNode("");
+  el.appendChild(tn);
+  let n = 0,
+    fin = false;
+  const end = () => {
+    if (fin) return;
+    fin = true;
+    clearInterval(TYT);
+    tn.nodeValue = txt;
+    if (SKIP === end) SKIP = null;
+    if (done) done()
+  };
+  SKIP = end;
+  TYT = setInterval(() => {
+    n++;
+    tn.nodeValue = txt.slice(0, n);
+    if (n % 2 === 0 && txt[n - 1] !== " ") blip(p);
+    if (n >= txt.length) end()
+  }, 24);
+  return end;
+}
+
+function askDlg(cur) {
+  const q = T(Q[i][0]);
+  app.innerHTML = '<div class="card" key="' + i + '"><div class="top"><button class="back" id="bk"' + (i ? '' : ' disabled') + '>← Back</button><span>' + (i + 1) + ' / ' + Q.length + '</span></div><div class="bar"><i style="width:' + (i / Q.length * 100) + '%"></i></div>' + dictHtml() + '<div class="rpg" id="rb" role="status" aria-label="' + esc(q).replace(/"/g, "&quot;") + '"><div class="rpgtxt" id="tx"> </div><span class="arrow" id="ar" hidden>▼</span></div><div class="rpgch" id="ch" hidden>' + LBL.map((a, k) => '<button class="opt' + (cur === k ? ' on' : '') + '" data-k="' + k + '">' + a + '</button>').join("") + '</div></div>';
+  document.getElementById("bk").onclick = back;
+  wireDict();
+  const ar = document.getElementById("ar"),
+    ch = document.getElementById("ch");
+  typeIn(document.getElementById("tx"), q, 0, () => {
+    ar.hidden = true;
+    ch.hidden = false
+  });
+  document.getElementById("rb").onclick = () => {
+    if (SKIP) SKIP()
+  };
+  ch.querySelectorAll(".opt").forEach(b => b.onclick = () => pick(+b.dataset.k));
+}
+
+function narrate(line, cb) {
+  view = "nar";
+  CN = [line, cb];
+  app.innerHTML = '<div class="card"><div class="rpg nar" id="rb"><div class="nm">Truth teller</div><div class="rpgtxt" id="tx"> </div><span class="arrow" id="ar" hidden>▼</span></div><button class="btn ghost" id="nx" hidden>Continue</button></div>';
+  const ar = document.getElementById("ar"),
+    nx = document.getElementById("nx");
+  let go = false;
+  NEXT = () => {
+    if (go) return;
+    go = true;
+    NEXT = null;
+    cb()
+  };
+  typeIn(document.getElementById("tx"), T(line), -1, () => {
+    ar.hidden = false;
+    nx.hidden = false
+  });
+  document.getElementById("rb").onclick = () => {
+    if (SKIP) SKIP();
+    else if (NEXT) NEXT()
+  };
+  nx.onclick = () => NEXT && NEXT();
+}
+
+function askChatLine(line, choices, onReply) {
+  view = "chat";
+  app.innerHTML = '<div class="card"><div class="rpg" id="rb"><div class="nm">Truth teller</div><div class="rpgtxt" id="tx"> </div><span class="arrow" id="ar" hidden>▼</span></div><div class="rpgch" id="ch" hidden>' +
+    choices.map(({ text }, k) => '<button class="opt" data-k="' + k + '">' + T(text[0]) + '</button>').join("") + '</div></div>';
+  const ar = document.getElementById("ar"),
+    ch = document.getElementById("ch");
+  typeIn(document.getElementById("tx"), T(line[0]), -1, () => {
+    ar.hidden = false;
+    ch.hidden = false
+  });
+  document.getElementById("rb").onclick = () => {
+    if (SKIP) SKIP()
+  };
+  ch.querySelectorAll(".opt").forEach(button => button.onclick = () => {
+    const choice = choices[+button.dataset.k],
+      continueChat = () => {
+        if (choice.followup) askChatLine(choice.followup.question, choice.followup.choices, onReply);
+        else onReply()
+      };
+    narrate(choice.reply[0], continueChat)
+  });
+}
+
+function startChat() {
+  const conversation = START_CHAT[Math.floor(Math.random() * START_CHAT.length)];
+  askChatLine(conversation.question, conversation.choices, () =>
+    askChatLine(conversation.followup, conversation.followupChoices, () =>
+      narrate(conversation.ending[0], ask)
+    )
+  );
+}
+
+function nextQ() {
+  const n = i,
+    k = n === Q.length ? 4 : (n > 0 && n <= 40 && n % 10 === 0 ? n / 10 - 1 : -1);
+  if (SET.nar && k >= 0 && !narSeen[k]) {
+    narSeen[k] = 1;
+    const variant = MILESTONE_NAR[k][Math.floor(Math.random() * MILESTONE_NAR[k].length)];
+    narrate(variant, k === 4 ? done : ask)
+  } else if (SET.nar && Math.random() < .12) {
+    const text = RANDOM_NAR[Math.floor(Math.random() * RANDOM_NAR.length)];
+    narrate(text, n === Q.length ? done : ask);
+  } else ask();
+}
+document.addEventListener("keydown", e => {
+  if (e.target && ["INPUT", "SELECT", "BUTTON", "TEXTAREA"].includes(e.target.tagName)) return;
+  if (e.key !== "Enter" && e.key !== " ") return;
+  if (SKIP) {
+    e.preventDefault();
+    SKIP()
+  } else if (view === "nar" && NEXT) {
+    e.preventDefault();
+    NEXT()
+  }
+});
+
+function initSet() {
+  const a = document.getElementById("sty"),
+    b = document.getElementById("snd"),
+    c = document.getElementById("nar");
+  a.value = SET.sty;
+  b.checked = !!SET.snd;
+  c.checked = !!SET.nar;
+  a.onchange = () => {
+    SET.sty = a.value;
+    sset();
+    if (view === "quiz") ask()
+  };
+  b.onchange = () => {
+    SET.snd = b.checked;
+    sset();
+    if (SET.snd) blip(0)
+  };
+  c.onchange = () => {
+    SET.nar = c.checked;
+    sset();
+    if (view === "intro") {
+      if (SET.nar) showRandomMenuMessage();
+      else stopMenuPopupTimer()
+    }
+  };
+}
+let hist = [],
+  mode = "local",
+  cdb = null,
+  armed = false;
+const LK = "graves-test-results";
+const lread = () => {
+  try {
+    const a = JSON.parse(localStorage.getItem(LK) || "[]");
+    return Array.isArray(a) ? a : []
+  } catch (e) {
+    return []
+  }
+};
+const lwrite = a => {
+  try {
+    localStorage.setItem(LK, JSON.stringify(a));
+    return true
+  } catch (e) {
+    return false
+  }
+};
+const fmt = t => {
+  try {
+    return new Date(t).toLocaleString(undefined, {
+      dateStyle: "medium",
+      timeStyle: "short"
+    })
+  } catch (e) {
+    return String(t)
+  }
+};
+const nums = e => N.map((_, k) => Math.max(0, Math.min(100, +(e.p && e.p[k]) || 0)));
+async function initStore() {
+  hist = lread();
+  try {
+    const db = await claude.use("db"),
+      user = await claude.use("user");
+    const id = user && await user.id();
+    if (db && id) {
+      cdb = db.collection("data/users/" + id + "/results");
+      const s = await cdb.get();
+      hist = s.docs.map(d => ({
+        id: d.id,
+        ...d.data()
+      }));
+      mode = "cloud";
+      const loc = lread();
+      let ok = true;
+      for (const e of loc) {
+        try {
+          const r = await cdb.add(e);
+          hist.push({
+            id: r.id,
+            ...e
+          })
+        } catch (x) {
+          ok = false
+        }
+      }
+      if (loc.length && ok) lwrite([]);
+    }
+  } catch (e) {}
+  hist.sort((a, b) => String(b.t).localeCompare(String(a.t)));
+  if (view === "intro") intro();
+  else if (view === "hist") showHist();
+}
+async function save(e) {
+  try {
+    if (mode === "cloud") {
+      const r = await cdb.add(e);
+      hist.unshift({
+        id: r.id,
+        ...e
+      })
+    } else {
+      const n = [e, ...hist];
+      if (!lwrite(n)) return false;
+      hist = n
+    }
+    return true;
+  } catch (x) {
+    return false
+  }
+}
+async function del(i) {
+  try {
+    if (mode === "cloud") await cdb.doc(hist[i].id).delete();
+    hist.splice(i, 1);
+    if (mode !== "cloud") lwrite(hist)
+  } catch (x) {}
+  showHist();
+}
+async function wipe() {
+  try {
+    if (mode === "cloud") {
+      for (const e of hist) await cdb.doc(e.id).delete()
+    }
+    hist = [];
+    if (mode !== "cloud") lwrite([])
+  } catch (x) {}
+  showHist();
+}
+
+function intro() {
+  stopMenuPopupTimer();
+  view = "intro";
+  app.innerHTML = '<img class="title" alt="Personality test: fuck you edition" src="' + TITLE + '"><div class="warn">Contains: sarcasm, poor life choices, reality, incest, murder and the worst of all... light spoilers</div><div class="card"><div class="eyebrow">Personality test</div><h1 class="sm">Which character are you?</h1><p class="lead">Your time to se if you are fucked up, yay!<br>Rate ' + S.length + ' statements from “what the fuck” to “fuck yes!” and see how closely you match each of seven deadly personalities. It takes about five minutes (much more).</p><button class="btn" id="go">Start the test</button><button class="btn ghost" id="hs">Saved results &amp; average' + (hist.length ? ' (' + hist.length + ')' : '') + '</button></div>' +
+    '<div class="card" style="margin-top:18px"><div class="eyebrow">The seven personalities</div><p class="lead" style="margin-top:8px">Tap a character to read their full personality overview before you start.</p>' +
+    N.map((n, k) => '<details class="pc" style="--c:' + C[k] + '"><summary><i class="dot"></i><span><b>' + n + '</b><small>' + D[k] + '</small></span></summary>' + ov(k) + '</details>').join("") + '</div>';
+  document.getElementById("go").onclick = start;
+  document.getElementById("hs").onclick = showHist;
+  showRandomMenuMessage();
+}
+
+function showRandomMenuMessage() {
+  stopMenuPopupTimer();
+  if (!SET.nar) return;
+  const roll = allowSpam => {
+    if (view !== "intro" || !SET.nar) {
+      stopMenuPopupTimer();
+      return
+    }
+    if (allowSpam && Math.random() < .004 && !MENU_SPAM_ACTIVE) {
+      startMenuSpam();
+      return
+    }
+    if (MENU_SPAM_ACTIVE) return;
+    const shouldShow = Math.random() < .20;
+    if (shouldShow && !app.querySelector(".menu-pop")) createRandomMenuPopup(false)
+  };
+  roll(false);
+  MENU_POP_TIMER = setInterval(() => roll(true), 1000)
+}
+
+function stopMenuPopupTimer() {
+  if (MENU_POP_TIMER !== null) {
+    clearInterval(MENU_POP_TIMER);
+    MENU_POP_TIMER = null
+  }
+  if (MENU_SPAM_TIMER !== null) {
+    clearInterval(MENU_SPAM_TIMER);
+    MENU_SPAM_TIMER = null
+  }
+  MENU_SPAM_ACTIVE = false;
+  app.querySelectorAll(".menu-pop").forEach(popup => popup.remove())
+}
+
+function startMenuSpam() {
+  if (MENU_SPAM_ACTIVE) return;
+  MENU_SPAM_ACTIVE = true;
+  app.querySelectorAll(".menu-pop").forEach(popup => popup.remove());
+  const messages = MENU_NAR.filter(([text]) => text);
+  for (let i = messages.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [messages[i], messages[j]] = [messages[j], messages[i]]
+  }
+  let nextMessage = 0;
+  if (!messages.length) {
+    MENU_SPAM_ACTIVE = false;
+    return
+  }
+  const spawn = () => {
+    if (view !== "intro" || !SET.nar) {
+      stopMenuPopupTimer();
+      return
+    }
+    createRandomMenuPopup(true, messages[nextMessage][0]);
+    nextMessage++;
+    if (nextMessage === messages.length) {
+      clearInterval(MENU_SPAM_TIMER);
+      MENU_SPAM_TIMER = null;
+      MENU_SPAM_ACTIVE = false
+    }
+  };
+  spawn();
+  MENU_SPAM_TIMER = setInterval(spawn, 180)
+}
+
+function createRandomMenuPopup(isSpam, messageText) {
+  const popup = document.createElement("aside"),
+    messageBox = document.createElement("div"),
+    name = document.createElement("div"),
+    message = document.createElement("div"),
+    dismiss = document.createElement("button"),
+    text = messageText || MENU_NAR[Math.floor(Math.random() * MENU_NAR.length)][0];
+  popup.className = "card menu-pop" + (isSpam ? " menu-spam" : "");
+  popup.setAttribute("role", "status");
+  messageBox.className = "rpg";
+  name.className = "nm";
+  name.textContent = "Truth teller";
+  message.className = "rpgtxt";
+  message.textContent = T(text);
+  messageBox.append(name, message);
+  dismiss.className = "x";
+  dismiss.type = "button";
+  dismiss.textContent = T(MENU_CLOSE[0]);
+  dismiss.onclick = () => popup.remove();
+  popup.append(messageBox, dismiss);
+  app.append(popup);
+
+  const margin = 12,
+    maxLeft = Math.max(0, window.innerWidth - popup.offsetWidth - margin * 2),
+    maxTop = Math.max(0, window.innerHeight - popup.offsetHeight - margin * 2),
+    existing = [...app.querySelectorAll(".menu-pop")].filter(other => other !== popup)
+      .map(other => other.getBoundingClientRect()),
+    area = popup.offsetWidth * popup.offsetHeight,
+    candidates = Array.from({ length: 40 }, () => ({
+      left: Math.random() * maxLeft,
+      top: Math.random() * maxTop
+    })).map(position => {
+      let overlap = 0,
+        nearest = Infinity;
+      existing.forEach(rect => {
+        const overlapWidth = Math.max(0, Math.min(position.left + popup.offsetWidth, rect.right) - Math.max(position.left, rect.left)),
+          overlapHeight = Math.max(0, Math.min(position.top + popup.offsetHeight, rect.bottom) - Math.max(position.top, rect.top));
+        overlap += overlapWidth * overlapHeight;
+        nearest = Math.min(nearest, Math.hypot(
+          position.left + popup.offsetWidth / 2 - (rect.left + rect.width / 2),
+          position.top + popup.offsetHeight / 2 - (rect.top + rect.height / 2)
+        ))
+      });
+      return { ...position, overlap: area ? overlap / area : 0, nearest }
+    }),
+    minOverlap = Math.min(...candidates.map(candidate => candidate.overlap)),
+    bestDistance = Math.max(...candidates
+      .filter(candidate => candidate.overlap <= minOverlap + .05)
+      .map(candidate => candidate.nearest)),
+    suitable = candidates.filter(candidate =>
+      candidate.overlap <= minOverlap + .05 && candidate.nearest >= bestDistance * .8
+    ),
+    position = suitable[Math.floor(Math.random() * suitable.length)];
+  popup.style.left = margin + position.left + "px";
+  popup.style.top = margin + position.top + "px";
+}
+
+function showHist() {
+  stopMenuPopupTimer();
+  view = "hist";
+  armed = false;
+  if (!hist.length) {
+    app.innerHTML = '<div class="card"><div class="eyebrow">Saved results</div><h1 style="font-size:1.8rem">Nothing saved yet</h1><p class="lead">Finish the test and tap “Save this result”. Each result is stored with its date, and the average of all your saves is worked out for you blah blah blah blah blahblahbalahabbhhh.</p><button class="btn" id="go">Ok.</button><button class="btn ghost" id="bk">Ok.</button></div>';
+    document.getElementById("go").onclick = start;
+    document.getElementById("bk").onclick = intro;
+    return;
+  }
+  const n = hist.length,
+    rows = hist.map(nums),
+    tops = rows.map(r => r.indexOf(Math.max(...r)));
+  const avg = N.map((_, k) => rows.reduce((s, r) => s + r[k], 0) / n);
+  const ord = N.map((_, k) => k).sort((a, b) => avg[b] - avg[a]),
+    w = ord[0];
+  const cnt = Array(7).fill(0);
+  tops.forEach(t => cnt[t]++);
+  const cm = cnt.indexOf(Math.max(...cnt));
+  const ar = hist.filter(e => Array.isArray(e.a)).map(e => N.map((_, k) => Math.max(0, Math.min(100, +e.a[k] || 0)))),
+    aavg = N.map((_, k) => ar.length ? ar.reduce((s, r) => s + r[k], 0) / ar.length : 0);
+  const store = mode === "cloud" ? "Saved privately to your account." : "Saved on this device only.";
+  app.innerHTML = '<div class="card" style="--c:' + C[w] + '"><div class="hero"><div class="eyebrow" style="color:var(--c)">Your average personality</div><div class="avatar" style="margin-top:16px">' + N[w][0] + '</div><h1 class="big">' + N[w] + '</h1><div class="pct">' + avg[w].toFixed(1) + '% average match</div><p class="desc">' + D[w] + '</p><p class="note" style="margin-top:10px">Based on ' + n + ' saved result' + (n > 1 ? 's' : '') + ' · most common result: ' + N[cm] + ' (' + cnt[cm] + '×)</p></div>' + ov(w, ord[1]) +
+    '<div class="sub">Average breakdown</div>' + ord.map((k, r) => '<div class="row' + (r ? '' : ' first') + '" style="--c:' + C[k] + '"><b><span>' + N[k] + '</span><span>' + avg[k].toFixed(1) + '%</span></b><div class="bar"><i style="width:' + avg[k] + '%"></i></div></div>').join("") +
+    (ar.length ? '<div class="sub">Average intensity · each out of 100%</div><p class="note">Based on ' + ar.length + ' saved result' + (ar.length > 1 ? 's' : '') + ' that include intensity scores.</p>' + radar(aavg) + meters(aavg) : '') + '<div class="sub">Your results</div>' + hist.map((e, i) => {
+      const r = rows[i],
+        t = tops[i];
+      return '<div class="entry"><div class="h"><span>' + esc(fmt(e.t)) + '</span><span style="color:' + C[t] + ';font-weight:700">' + N[t] + ' · ' + r[t] + '%</span><button class="x" data-i="' + i + '">Delete</button></div><div class="stack">' + r.map((v, k) => '<i style="width:' + v + '%;background:' + C[k] + '" title="' + N[k] + ' ' + v + '%"></i>').join("") + '</div></div>'
+    }).join("") +
+    '<p class="note">' + store + '</p><div style="margin-top:14px"><button class="btn" id="go">Take the test again</button><button class="btn ghost" id="bk">Back</button><button class="btn ghost" id="wp">Clear all saved results</button></div></div>';
+  document.getElementById("go").onclick = start;
+  document.getElementById("bk").onclick = intro;
+  app.querySelectorAll(".x").forEach(b => b.onclick = () => del(+b.dataset.i));
+  const wp = document.getElementById("wp");
+  wp.onclick = () => {
+    if (!armed) {
+      armed = true;
+      wp.textContent = "Tap again to delete all " + n + " results"
+    } else wipe()
+  };
+  window.scrollTo(0, 0);
+}
+
+function start() {
+  stopMenuPopupTimer();
+  Q = S.map(x => x).sort(() => Math.random() - .5);
+  i = 0;
+  ans = [];
+  narSeen = {};
+  lock = 0;
+  if (SET.nar && Math.random() < .20) startChat();
+  else ask()
+}
+
+function ask() {
+  if (i >= Q.length) return done();
+  view = "quiz";
+  const cur = ans[i];
+  if (SET.sty === "dlg") return askDlg(cur);
+  app.innerHTML = '<div class="card" key="' + i + '"><div class="top"><button class="back" id="bk"' + (i ? '' : ' disabled') + '>← Back</button><span>' + (i + 1) + ' / ' + Q.length + '</span></div><div class="bar"><i style="width:' + (i / Q.length * 100) + '%"></i></div>' + dictHtml() + '<div class="q">' + esc(Q[i][0]) + '</div><div class="scale">' + A.map((a, k) => '<button class="pt' + (cur === k ? ' on' : '') + '" data-k="' + k + '" aria-label="' + a + '" title="' + a + '"></button>').join("") + '</div><div class="ends"><span>Disagree</span><span>Agree</span></div><div class="hint">Tip: press 1–5 on your keyboard</div></div>';
+  app.querySelectorAll(".pt").forEach(b => b.onclick = () => pick(+b.dataset.k));
+  document.getElementById("bk").onclick = back;
+  wireDict();
+}
+
+function pick(k) {
+  if (lock) return;
+  lock = 1;
+  ans[i] = k;
+  app.querySelectorAll(".pt").forEach(b => b.classList.toggle("on", +b.dataset.k === k));
+  setTimeout(() => {
+    lock = 0;
+    i++;
+    nextQ()
+  }, 160)
+}
+
+function back() {
+  if (i > 0) {
+    i--;
+    ask()
+  }
+}
+document.addEventListener("keydown", e => {
+  if (view !== "quiz" || (e.target && e.target.tagName === "INPUT")) return;
+  if (e.key >= "1" && e.key <= "5") pick(+e.key - 1);
+  else if (e.key === "ArrowLeft") back();
+});
+
+function ov(w, s) {
+  const o = OV[w],
+    li = a => '<ul>' + a.map(x => '<li>' + x + '</li>').join("") + '</ul>';
+  return '<div class="ov"><h3>Overview</h3><p>' + o[0] + '</p><h3>Core traits</h3><div class="tags">' + o[1].map(t => '<span class="tag">' + t + '</span>').join("") + '</div><div class="cols"><div><h3>Strengths</h3>' + li(o[2]) + '</div><div><h3>Blind spots</h3>' + li(o[3]) + '</div></div><h3>With other people</h3><p>' + o[4] + '</p><h3>Under pressure</h3><p>' + o[5] + '</p><h3>In the game</h3><p>' + o[6] + '</p><p class="note">Light spoilers for the story so far.</p>' + (s == null ? '' : '<div class="blend"><b style="color:' + C[s] + '">Your secondary side: ' + N[s] + '</b><br>' + D[s] + '</div>') + '</div>';
+}
+
+function meters(v) {
+  return N.map((_, k) => k).sort((a, b) => v[b] - v[a]).map(k => '<div class="row" style="--c:' + C[k] + '"><b><span>' + N[k] + '</span><span>' + Math.round(v[k]) + '%</span></b><div class="bar"><i style="width:' + v[k] + '%"></i></div></div>').join("")
+}
+
+function radar(v) {
+  const cx = 200,
+    cy = 165,
+    R = 100,
+    ang = k => -Math.PI / 2 + k * 2 * Math.PI / 7,
+    pt = (k, r) => [cx + r * Math.cos(ang(k)), cy + r * Math.sin(ang(k))],
+    f = a => a.map(n => n.toFixed(1)).join(",");
+  let g = [25, 50, 75, 100].map(l => '<polygon points="' + N.map((_, k) => f(pt(k, R * l / 100))).join(" ") + '" fill="none" stroke="var(--bd)"/>').join("");
+  g += N.map((_, k) => {
+    const [x, y] = pt(k, R);
+    return '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="var(--bd)"/>'
+  }).join("");
+  g += '<polygon points="' + N.map((_, k) => f(pt(k, R * Math.max(v[k], 2) / 100))).join(" ") + '" fill="var(--ac)" fill-opacity=".35" stroke="var(--act)" stroke-width="2"/>';
+  g += N.map((n, k) => {
+    const [x, y] = pt(k, R * Math.max(v[k], 2) / 100), [lx, ly] = pt(k, R + 22), c = Math.cos(ang(k));
+    return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.5" fill="' + C[k] + '"/><text x="' + lx.toFixed(1) + '" y="' + (ly + 5).toFixed(1) + '" text-anchor="' + (c > .3 ? "start" : c < -.3 ? "end" : "middle") + '" fill="var(--fg)" font-size="16" style="font-family:inherit">' + n + '</text>'
+  }).join("");
+  return '<svg viewBox="0 0 400 340" style="width:100%;max-width:440px;display:block;margin:10px auto" role="img" aria-label="Radar chart: each character scored 0 to 100 percent">' + g + '</svg>';
+}
+async function shareImg(w, p, ab, ord) {
+  const box = document.getElementById("shbox");
+  box.innerHTML = '<p class="note">Making your image…</p>';
+  try {
+    try {
+      await document.fonts.load('48px "Gochi Hand"')
+    } catch (e) {}
+    const W = 1080,
+      H = 2200,
+      c = document.createElement("canvas");
+    c.width = W;
+    c.height = H;
+    const x = c.getContext("2d"),
+      F = '"Gochi Hand","Patrick Hand","Neucha","Comic Sans MS",cursive';
+    x.fillStyle = "#0e0809";
+    x.fillRect(0, 0, W, H);
+    const g = x.createRadialGradient(W / 2, 0, 50, W / 2, 0, 900);
+    g.addColorStop(0, "#2a0e12");
+    g.addColorStop(1, "rgba(14,8,9,0)");
+    x.fillStyle = g;
+    x.fillRect(0, 0, W, H);
+    const im = new Image();
+    im.src = TITLE;
+    await im.decode();
+    const iw = 860,
+      ih = iw * im.height / im.width;
+    x.drawImage(im, (W - iw) / 2, 50, iw, ih);
+    let y = 50 + ih + 70;
+    x.textAlign = "center";
+    x.fillStyle = "#d3d0c0";
+    x.font = "42px " + F;
+    x.fillText(T("I GOT"), W / 2, y);
+    x.fillStyle = C[w];
+    x.font = "150px " + F;
+    x.fillText(N[w].toUpperCase(), W / 2, y + 140);
+    x.fillStyle = "#d3d0c0";
+    x.font = "46px " + F;
+    x.fillText(p[w] + "% " + T("match") + " · " + ab[w] + "% " + T("intensity"), W / 2, y + 205);
+    y += 300;
+    radarImg(x, W / 2, y + 320, 260, ab, F);
+    y += 730;
+    ord.forEach((k, i) => {
+      const yy = y + i * 86;
+      x.fillStyle = "#d3d0c0";
+      x.font = "40px " + F;
+      x.textAlign = "left";
+      x.fillText(N[k].toUpperCase(), 90, yy);
+      x.textAlign = "right";
+      x.fillText(p[k] + "% · " + ab[k] + "%", W - 90, yy);
+      x.fillStyle = "#2f1a1d";
+      x.fillRect(90, yy + 14, W - 180, 16);
+      x.fillStyle = C[k];
+      x.fillRect(90, yy + 14, (W - 180) * ab[k] / 100, 16)
+    });
+    x.textAlign = "center";
+    x.fillStyle = "#9a9486";
+    x.font = "30px " + F;
+    x.fillText(T("match % · intensity %   —   fan-made, not official"), W / 2, H - 50);
+    box.innerHTML = '<img src="' + c.toDataURL("image/png") + '" alt="Your result as an image" style="width:100%;border-radius:12px;margin-top:16px;border:1px solid var(--bd)"><p class="note">Press and hold (or right-click) the image to save it.</p>';
+    try {
+      const b = await new Promise(r => c.toBlob(r, "image/png")),
+        fl = new File([b], "my-result.png", {
+          type: "image/png"
+        });
+      if (navigator.canShare && navigator.canShare({
+          files: [fl]
+        })) await navigator.share({
+        files: [fl]
+      })
+    } catch (e) {}
+  } catch (e) {
+    box.innerHTML = '<p class="note">Couldn’t make the image in this browser.</p>'
+  }
+}
+
+function done() {
+  view = "result";
+  const sc = Array(7).fill(0);
+  Q.forEach((q, j) => sc[q[1]] += q[2] ? 4 - ans[j] : ans[j]);
+  const mx = S.filter(x => x[1] === 0).length * 4;
+  const raw = sc.map(v => Math.pow(v / mx, 1.5) + 0.001),
+    t = raw.reduce((a, b) => a + b, 0);
+  const p = raw.map(v => Math.round(v / t * 100)),
+    ab = sc.map(v => Math.round(v / mx * 100));
+  const ord = N.map((n, k) => k).sort((a, b) => p[b] - p[a]),
+    w = ord[0];
+  app.innerHTML = '<div class="card" style="--c:' + C[w] + '"><div class="hero"><div class="eyebrow" style="color:var(--c)">Your closest match</div><div class="quip">Congratulations. Or condolences.</div><div class="avatar" style="margin-top:16px">' + N[w][0] + '</div><h1 class="big">' + N[w] + '</h1><div class="pct">' + p[w] + '% match</div><p class="desc">' + D[w] + '</p></div>' + ov(w, ord[1]) + '<div class="sub">Full breakdown</div>' +
+    ord.map((k, r) => '<div class="row' + (r ? '' : ' first') + '" style="--c:' + C[k] + '"><b><span>' + N[k] + '</span><span>' + p[k] + '%</span></b><div class="bar"><i style="width:0%" data-w="' + p[k] + '"></i></div></div>').join("") +
+    '<div class="sub">Intensity · each out of 100%</div><p class="note">This scale scores every character on its own, so you can be high on several at once. Reverse-worded statements count against a character.</p>' + radar(ab) + meters(ab) + '<div style="margin-top:26px"><button class="btn" id="sv">Save this result</button><button class="btn ghost" id="sh">Share result image</button><button class="btn ghost" id="cp">Copy my result</button><button class="btn ghost" id="hs">Saved results &amp; average</button><button class="btn ghost" id="rt">Take it again</button></div><div id="shbox"></div></div>';
+  requestAnimationFrame(() => requestAnimationFrame(() => app.querySelectorAll("[data-w]").forEach(b => b.style.width = b.dataset.w + "%")));
+  const txt = "I got " + N[w] + " (" + p[w] + "%) — " + ord.slice(1, 3).map(k => N[k] + " " + p[k] + "%").join(", ") + " next. Intensity: " + ord.map(k => N[k] + " " + ab[k] + "%").join(", ") + ".";
+  const cp = document.getElementById("cp");
+  cp.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(txt);
+      cp.textContent = "Copied!"
+    } catch (e) {
+      cp.textContent = "Couldn’t copy — select and copy manually"
+    }
+  };
+  document.getElementById("rt").onclick = intro;
+  document.getElementById("sh").onclick = () => shareImg(w, p, ab, ord);
+  document.getElementById("hs").onclick = showHist;
+  const sv = document.getElementById("sv");
+  sv.onclick = async () => {
+    sv.disabled = true;
+    sv.textContent = "Saving…";
+    const ok = await save({
+      t: new Date().toISOString(),
+      p: p,
+      a: ab,
+      top: w
+    });
+    sv.textContent = ok ? "Saved ✓" : "Couldn’t save — try again";
+    sv.disabled = ok
+  };
+  window.scrollTo(0, 0);
+}
+intro();
+initStore();
+initLang();
+initSet();
+  </script>
+ </body>
+</html>
