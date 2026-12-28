@@ -1,8 +1,8 @@
 # PTFUE v1.0
 
-An interactive web-based personality / alignment test — with a twist. Along the way, you'll encounter an opinionated narrator (*the "truth teller"*) who chimes in with commentary as you go.
+An interactive web-based personality / alignment test — with a twist. Along the way, you'll encounter a not-so-nice narrator (*the "truth teller"*) who chimes in with commentary as you go.
 
-> *Maybe it's just a test. Maybe it isn't. Find out for yourself.*
+> *Maybe it's just a test. Maybe it isn't. idk.*
 
 ## Features
 
@@ -15,7 +15,7 @@ An interactive web-based personality / alignment test — with a twist. Along th
 
 ## Getting Started
 
-No build step or server required — just open the HTML file directly in your browser:
+No build step or server required, we're not that rich. — just open the HTML file directly in your browser !
 
 - **English:** open `PTFUE-1.html`
 - **Français:** open `PTFUE-1-fr.html`
