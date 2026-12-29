@@ -24,3 +24,8 @@ cd PTFUE-v1.0
 
 - **English:** open `PTFUE-1.html`
 - **Français:** open `PTFUE-1-fr.html` (picked automatically if your browser is in French, otherwise use the language selector)
+
+## Credits
+
+- *The Coffin of Andy and Leyley* was created by **Nemlei** and is published by **Kit9 Studio**. This is an unofficial fan project, not affiliated with or endorsed by either.
+- Want to play the game in your browser? [try TCOAAL web loader](https://tcoaal.app) that works with your own copy (from Steam, for example).
