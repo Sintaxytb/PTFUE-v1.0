@@ -4,7 +4,8 @@ An unofficial, fan-made personality test based on *The Coffin of Andy and Leyley
 
 > *Maybe it's just a test. Maybe it isn't. idk.*
 
-⚠️ **Content warning:** incest, murder, crude language, insults and story spoilers.
+[!WARNING] 
+> Content warning: incest, murder, crude language, insults and story spoilers. 
 
 ## Features
 
