@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+  <title>
+   Personality test: fuck you edition
+  </title>
+  <meta content="A 49-statement personality quiz titled &ldquo;Personality test: fuck you edition&rdquo;, with a hand-lettered red title in a marker-style font. It scores each character twice, as a share and as an independent 0 to 100 percent with a radar chart, and can make a shareable result image. Available in English and Polish, plus live translation into many other languages, a built-in dictionary of tricky words, a choice between circle answers and a game-style dialogue box with optional sound blips, and a snarky narrator. Rate each statement from disagree to agree and get a percentage match with Andy, Andrew, Ashley, Leyley, Renee, Douglas or Julia. Dark, moody card design with a progress bar, color-coded characters and a ranked result screen." name="claude:search"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&amp;family=Patrick+Hand&amp;family=Neucha&amp;display=swap" rel="stylesheet"/>
+  <link href="css/style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <main>
+   <div class="langbar">
+    <span>
+     Language
+    </span>
+    <select aria-label="Language" id="lang">
+    </select>
+    <span class="note" id="ls">
+    </span>
+   </div>
+   <div class="langbar">
+    <span>
+     Style
+    </span>
+    <select aria-label="Style" id="sty">
+     <option value="classic">
+      Classic
+     </option>
+     <option value="dlg">
+      Dialogue box
+     </option>
+    </select>
+    <label>
+     <input id="snd" type="checkbox"/>
+     <span>
+      Blips
+     </span>
+    </label>
+    <label>
+     <input id="nar" type="checkbox"/>
+     <span>
+      Narrator
+     </span>
+    </label>
+   </div>
+   <div id="app">
+   </div>
+   <p class="foot">
+    Fan-made and unofficial &middot; not affiliated with the game&rsquo;s creators &middot; whatever you get, don&rsquo;t take it personally.
+   </p>
+  </main>
+  <script src="js/data.js"></script>
+  <script src="js/lang-pl.js"></script>
+  <script src="js/lang-fr.js"></script>
+  <script src="js/app.js"></script>
+ </body>
+</html>
